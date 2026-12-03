@@ -1,0 +1,76 @@
+/*
+ * ROHI SYSTEM — Phase 1 foundation styles.
+ *
+ * Custom properties mirror the approved ROHI brand token baseline from the
+ * P1-01 decision sheet (section C). Brand colours are never hard-coded
+ * outside these tokens.
+ *
+ * Fonts: the Manrope / JetBrains Mono web fonts are NOT bundled yet. The
+ * font-asset licensing and delivery decision is pending (P1-01 C rule 5),
+ * so a system sans-serif stack is used until that decision is recorded.
+ */
+
+:root {
+  /* ROHI brand tokens (P1-01 section C) */
+  --color-deep-navy: #0b1220;
+  --color-navy-soft: #111a2e;
+  --color-electric-teal: #20c7c9;
+  --color-teal-soft: #1aa9ab;
+  --color-ink: #111827;
+  --color-ink-soft: #667085;
+  --color-cloud: #f5f7fa;
+  --color-white: #ffffff;
+  --color-border: #e6e8ec;
+  --color-dark-background: #070b14;
+  --color-dark-card: #101828;
+
+  /* Typography placeholders pending the font-asset decision (P1-03). */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-cloud);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+main {
+  max-width: 480px;
+  margin-inline: auto;
+  padding: 24px 16px;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin-block: 8px 12px;
+  color: var(--color-deep-navy);
+}
+
+.app-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  color: var(--color-ink-soft);
+  background-color: var(--color-white);
+}
+
+.app-summary {
+  border-left: 3px solid var(--color-electric-teal);
+  padding-left: 12px;
+  color: var(--color-ink-soft);
+}
+
+a {
+  color: var(--color-teal-soft);
+}

@@ -1,0 +1,17 @@
+# package manager lockfile is generated, not formatted
+pnpm-lock.yaml
+
+# partner-owned planning documentation is not reformatted by the frontend baseline
+docs/
+
+# build and test output
+.next/
+out/
+build/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+node_modules/
+next-env.d.ts
