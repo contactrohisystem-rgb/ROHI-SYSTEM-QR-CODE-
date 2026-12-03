@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Version | v0.2 — REVISED AFTER REVIEW; AWAITING BOTH PARTNERS' FINAL APPROVAL |
+| Version | v0.2 — APPROVED FOR PLANNING |
 | Prepared | 2026-12-03 |
 | Phase | Phase 1 — Frontend Foundation |
 | Depends on | P1-01, P1-02, P1-03 and P1-04 approved planning decisions |
-| Status | Planning proposal only; no implementation authorized |
+| Status | Approved planning decision; no implementation authorized |
 
 ## 1. Purpose
 
@@ -152,8 +152,8 @@ The shell proposal is accepted for implementation planning only when both partne
 
 ## 12. Review and authorization gate
 
-Both partners should review this v0.1 proposal and reply APPROVE, AMEND or DEFER. Amendments must be recorded before approval. Joint approval will be recorded as reported by the project owner unless both partners independently provide their own written attestations.
+P1-05 v0.2 was jointly approved as reported by the project owner on 2026-12-03. See [P1-05 Partner Approval Record](P1-05-PARTNER-APPROVAL-RECORD-2026-12-03.md).
 
-Approval of P1-05 v0.2 would close this shell specification as a planning decision only. It would not authorize coding, scaffolding, dependency installation, CI setup, purchases or repository configuration changes.
+This closes P1-05 as a planning decision only. It does not authorize coding, scaffolding, dependency installation, CI setup, purchases or repository configuration changes.
 
 The P1-03 and P1-04 prerequisite approvals are recorded. Phase 0 closure criteria remain outstanding, and the complete Phase 1 scope remains a draft. Before any implementation, the project must reconcile Phase 0 closure, obtain both partners' approval of the complete Phase 1 scope, and obtain both partners' separate explicit written authorization to implement.
