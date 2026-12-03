@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | v0.1 — DRAFT FOR BOTH PARTNERS' REVIEW |
+| Version | v0.2 — REVISED AFTER REVIEW; AWAITING BOTH PARTNERS' FINAL APPROVAL |
 | Prepared | 2026-12-03 |
 | Phase | Phase 1 — Frontend Foundation |
 | Depends on | P1-01, P1-02, P1-03 and P1-04 approved planning decisions |
@@ -40,6 +40,8 @@ Avoid adding a second navigation system, decorative dashboard widgets or account
 
 ## 4. Responsive behavior
 
+The mobile and narrow-tablet staff navigation pattern is a **non-modal disclosure that expands inline in the shell layout**. It is not a modal drawer, overlay, or off-canvas panel. Expanding it must not trap focus or cover page content. The same disclosure contract applies consistently at mobile and narrow-tablet widths.
+
 The shell must be usable at the Phase 1 target widths: 360×800, 390×844, 768×1024 and 1366×768. Validate intermediate widths as well.
 
 ### Wide desktop
@@ -47,7 +49,7 @@ The shell must be usable at the Phase 1 target widths: 360×800, 390×844, 768×
 - Persistent staff navigation may appear as a sidebar.
 - Main content uses available width without becoming excessively wide.
 - Header and navigation must not compete for vertical space.
-- Sidebar width and content spacing use P1-03 semantic spacing/layout tokens.
+- Sidebar width and content spacing use P1-03 semantic spacing/layout tokens.\n- Shell chrome (header and navigation) remains in normal layout flow by default. If a later approved requirement introduces sticky positioning, define explicit tokenized stacking layers and ensure shell chrome never overlaps page content, skip-link targets, focused controls or system/browser safe areas. No arbitrary z-index values are permitted.
 
 ### Tablet and narrow desktop
 
@@ -63,7 +65,7 @@ The shell must be usable at the Phase 1 target widths: 360×800, 390×844, 768×
 - Navigation must be operable by touch and keyboard, with adequate touch targets.
 - Avoid horizontal scrolling for core shell content at 360 CSS px.
 - Customer shell uses a compact header and full-width content, with no staff sidebar.
-- Fixed/sticky elements must not obscure focused controls, headings or browser safe areas.
+- Fixed/sticky elements must not obscure focused controls, headings or browser safe areas. The shell header and navigation are non-sticky by default; any later sticky behavior requires an explicit design decision and acceptance test.
 
 The exact breakpoint values are governed by P1-03 tokens and must be verified against real layouts rather than selected solely from convention.
 
@@ -135,6 +137,8 @@ The shell proposal is accepted for implementation planning only when both partne
 8. Portuguese-first and English support, ROHI branding and target device requirements are preserved.
 9. P1-06 remains responsible for manager, waiter and kitchen navigation differences.
 10. No new dependency, implementation, authentication or business-module scope is implicitly approved.
+11. **Negative test:** the restaurant/branch context label is not focusable, clickable, keyboard-activatable or exposed as a control; automated and manual checks must confirm there is no interactive affordance or event behavior.
+12. At supported viewport widths, shell chrome does not overlap or obscure the main content, skip-link destination or focused elements; the default non-sticky layout produces no stacking collision.
 
 ## 11. Explicit exclusions
 
@@ -150,6 +154,6 @@ The shell proposal is accepted for implementation planning only when both partne
 
 Both partners should review this v0.1 proposal and reply APPROVE, AMEND or DEFER. Amendments must be recorded before approval. Joint approval will be recorded as reported by the project owner unless both partners independently provide their own written attestations.
 
-Approval of P1-05 would close this shell specification as a planning decision only. It would not authorize coding, scaffolding, dependency installation, CI setup, purchases or repository configuration changes.
+Approval of P1-05 v0.2 would close this shell specification as a planning decision only. It would not authorize coding, scaffolding, dependency installation, CI setup, purchases or repository configuration changes.
 
-Phase 0 closure criteria remain outstanding, and the complete Phase 1 scope remains a draft. Before any implementation, the project must reconcile Phase 0 closure, obtain both partners' approval of the complete Phase 1 scope, and obtain both partners' separate explicit written authorization to implement.
+The P1-03 and P1-04 prerequisite approvals are recorded. Phase 0 closure criteria remain outstanding, and the complete Phase 1 scope remains a draft. Before any implementation, the project must reconcile Phase 0 closure, obtain both partners' approval of the complete Phase 1 scope, and obtain both partners' separate explicit written authorization to implement.
