@@ -1,0 +1,100 @@
+# ROHI SYSTEM — Self-Contained AI Project Context Pack
+
+Purpose: Portable project context for AI assistants that cannot access private Notion pages or are blocked from GitHub's normal web interface.
+
+Repository: https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-
+Market: Mozambique | Currency: MZN / MT | Prepared: 2026-12-03
+
+## 1. Product identity
+ROHI SYSTEM is a configurable digital operations and customer-experience platform for restaurants, cafés and hospitality/food-service businesses. It is not merely a QR menu. The long-term platform should accommodate dine-in/table service, takeaway/collection, counter ordering and delivery; different business sizes; multiple branches; and integrations with existing POS systems where supported. Prefer one shared platform with configurable modules, roles, branches and entitlements over separate codebases.
+
+The initial prototype is deliberately narrower: a single synthetic restaurant demonstration with multi-tenant-shaped frontend boundaries.
+
+## 2. Confirmed product decisions
+- Customer accounts are optional; guest-first customer flow.
+- Waiter involvement is configurable: direct-to-kitchen or waiter approval.
+- Restaurant customer payments are intended to support cash and digital methods in later approved work; prototype payments are simulated only.
+- Portuguese and English are supported; Portuguese is the default.
+- Limited offline/poor-connectivity support is required, but offline order submission must never imply acceptance.
+- Currency display uses MZN/MT.
+- Customer QR experience runs in a mobile browser; no app download is required.
+- Design for low-end Android devices and inconsistent connectivity.
+- Dine-in, takeaway, counter and delivery must not be collapsed into a table-only workflow.
+- Delivery is a first-class future service mode; driver/dispatch functionality is not assumed in the current frontend foundation.
+
+## 3. UX principles
+- Mobile-first, readable and fast; show prices, availability, modifiers, extras and totals clearly.
+- Guest-first ordering, clear basket and confirmation states.
+- Never imply an order was received, accepted by the restaurant or transferred to a POS until confirmed by the relevant system.
+- Distinct customer, waiter, kitchen, manager/group manager and platform-operator workspaces.
+- Apply least privilege; kitchen staff do not need subscription billing access.
+- Status must not rely on colour alone.
+- Plan for cancellation, unavailable items, duplicate submissions, payment failure, sync failure, network interruption, partial acceptance, split bills/refunds and reservation changes in their appropriate future phases.
+- Suggested order states: received, awaiting restaurant confirmation, accepted, preparing, ready, served/collected/dispatched, completed; adapt to service mode.
+
+## 4. ROHI brand system
+All ROHI-owned software uses the official ROHI website identity:
+- Deep Navy #0B1220; Navy Soft #111a2e.
+- Electric Teal #20C7C9; Teal Soft #1AA9AB.
+- Ink #111827; Ink Soft #667085.
+- Cloud #F5F7FA; White #FFFFFF; Border #E6E8EC.
+- Dark background #070b14; dark card #101828.
+- Manrope primary typography; JetBrains Mono for technical/data use.
+Use shared semantic design tokens, not invented colours. Light and dark interfaces may differ in layout but retain the same identity. Customer-specific software may use a customer's approved branding without changing the underlying ROHI platform identity.
+
+## 5. Architecture and security direction
+- Prefer a modular monolith over premature microservices.
+- Proposed frontend: Next.js, React and TypeScript. Exact Node.js runtime and dependency versions must be pinned when implementation is authorized.
+- Proposed later backend: Node.js/NestJS, TypeScript, PostgreSQL and REST/OpenAPI.
+- Add Redis, queues, WebSockets or other infrastructure only when justified by a demonstrated requirement.
+- Design for tenant/branch isolation from the beginning, but frontend route identifiers are never security controls.
+- Future entitlements must be centrally evaluated and enforced server-side for APIs and background jobs. Hiding UI is not authorization.
+- Security baseline applies to every subscription tier: authentication, RBAC, tenant isolation, secure secrets, encryption, audit logs, backups/recovery, rate limits, safe webhooks and least privilege.
+- Verify payments server-to-server; use signed webhooks and idempotent processing. A redirect or client message is not proof of payment.
+- Never store raw card details. Payment provider selection is not approved.
+- Hosted architecture can protect trusted logic, but no software can be promised unhackable or piracy-proof.
+- Do not claim POS acceptance or payment success without authoritative confirmation.
+
+## 6. Phase plan and current gate
+1. Phase 0 — product, UX, technical, operational and partner agreements.
+2. Phase 1 — frontend foundation only.
+3. Phase 2 — frontend business modules, one at a time.
+4. Phase 3 — frontend end-to-end acceptance and freeze.
+5. Phase 4 — backend foundation.
+6. Phase 5 — backend business modules.
+7. Phase 6 — frontend/backend integrations.
+8. Phase 7 — hardening and pilot readiness.
+
+CURRENT GATE: Planning/documentation only. The project owner has reported joint Phase 0 approval, but Phase 0 closure criteria still require reconciliation. The complete Phase 1 scope is not yet approved and explicit written authorization to implement Phase 1 is not recorded. Therefore, do not write application code, install dependencies, scaffold, configure CI, make purchases or change repository settings. Do not create backend implementation during Phases 1–3. Approval of an individual P1-x planning document is not implementation authorization.
+
+## 7. Phase 1 planning decisions
+- P1-01: pin exact Node.js runtime and exact dependency versions; commit the package-manager lockfile; document reproducible setup and verification. No installation yet.
+- P1-02: frontend structure and TypeScript conventions approved as planning decisions.
+- P1-03: official design tokens, Manrope/JetBrains Mono, accessibility and component standards approved as planning decisions; target WCAG 2.2 AA practices.
+- P1-04: accessible primitive component standards approved as planning decisions, including keyboard/focus behaviour and test expectations. No test-tool installation authorized yet.
+- P1-05: responsive global shell/navigation approved. Staff mobile navigation uses an inline, non-modal disclosure; context label is static/non-interactive; shell chrome is non-sticky by default.
+- P1-06: role layouts/navigation approved. Manager: Overview, Orders, Tables & QR, Menu, Takeaway & Delivery, Reports, Team & Settings. Waiter: Active Orders, Tables, Service Requests, Bills. Kitchen: Kitchen Queue, In Preparation, Ready, Order History. These are presentation structures, not production authorization.
+- P1-07: jointly approved for planning on 2026-12-03, as reported by the project owner. Customer route /r/[restaurantSlug]. Staff routes /app/[restaurantSlug]/manager, /waiter and /kitchen. restaurantSlug is public demo context only, never a security boundary. Typed synthetic restaurant/branch context behind mock-service boundary. Unknown slug gives localized not-found; service failure gives safe error; no silent fallback. Portuguese default, English supported, MZN currency. No backend, database, API, persistence, auth, authorization or live data.
+- P1-08 is the next planning item: reusable loading, empty, error, offline/poor-connection and confirmation patterns. Its proposal must be reviewed before being treated as approved.
+
+## 8. Proposed Phase 1 scope
+The proposed output is a running frontend foundation: pinned app setup, design tokens, accessible primitives, responsive shells, role layout variants, customer shell, route conventions, typed mock-service boundary, synthetic fixtures, reusable UI states, lint/format/type-check/test setup and documentation.
+
+Phase 1 excludes backend, database, API server, production authentication/authorization, production tenant enforcement, live payment processing, POS integration, production hosting/purchases and Phase 2 business modules. No real orders or payments.
+
+## 9. AI assistant workflow
+Before each task:
+1. Read this context pack and the relevant repository specifications.
+2. Inspect current repository state; do not rely on search snippets or assumptions.
+3. State scope, dependencies and acceptance criteria.
+4. Make only the smallest authorized change.
+5. Run relevant checks; distinguish executed tests from proposed tests.
+6. Report files changed, commit/PR reference, tests, limitations and remaining risks.
+7. Stop at the phase gate and request owner review.
+
+Never invent approvals, signatures, test results, file contents or feature completion. Do not make commercial, legal, partnership, product or payment-provider decisions for the owners. Do not assume access to private Notion. If a requirement is missing, ask the owners or request the relevant text.
+
+## 10. Repository navigation
+Start with AGENTS.md; docs/phase-0/PHASE-0-CLOSURE-PACKAGE.md; docs/phase-1/PHASE-1-SCOPE-DRAFT-v0.1.md; P1-01 through P1-07 specifications in docs/phase-1/; and docs/architecture/SUBSCRIPTION-ENTITLEMENTS-AND-SECURITY-ARCHITECTURE-v0.1.md.
+
+If GitHub's web interface is blocked, use raw-file URLs on raw.githubusercontent.com or ask the project owner to upload this context pack and relevant specifications directly into the AI conversation. Do not infer missing repository content from a failed fetch.
