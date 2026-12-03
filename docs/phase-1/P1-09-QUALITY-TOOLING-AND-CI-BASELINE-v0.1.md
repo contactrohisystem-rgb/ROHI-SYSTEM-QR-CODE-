@@ -1,0 +1,58 @@
+# ROHI SYSTEM — P1-09 Quality Tooling and CI Baseline
+
+| Field | Value |
+|---|---|
+| Version | v0.1 |
+| Date | 2026-12-04 |
+| Status | APPROVED; implementation authorized by owner-reported joint partner decision |
+| Depends on | P1-01 through P1-08 requirements; Phase 1 gate reconciliation record |
+| Scope | Frontend quality tooling and CI only |
+
+## Objective
+
+Provide repeatable local and CI checks for the Phase 1 frontend foundation. Tooling must be small, reproducible, version-pinned and compatible with the agreed frontend stack.
+
+## Required outcomes
+
+1. Exact Node.js runtime version pinned in `.nvmrc` and `package.json` engines.
+2. Exact package-manager version pinned and documented; use the package manager agreed in P1-01.
+3. Exact direct dependency versions; no floating `latest` ranges.
+4. Committed lockfile.
+5. Scripts for lint, formatting verification, TypeScript type-checking, component/unit tests and browser smoke tests.
+6. Minimal GitHub Actions workflow using the exact pinned Node.js and package-manager versions.
+7. CI must install from the lockfile (frozen/immutable mode) and run deterministic checks.
+8. No secrets in workflow files, repository variables committed to source, or public logs.
+9. CI must not deploy, publish packages, access production data or perform paid actions.
+10. README instructions document prerequisites, install, development and every verification command.
+
+## Baseline decisions
+
+- Node.js must be an exact supported LTS patch, verified against the official Node.js release schedule at implementation time. Do not use an alpha/current prerelease.
+- Use pnpm as the approved package manager baseline from P1-01; pin its exact version through the repository's packageManager field and Corepack workflow.
+- Use the previously approved test baseline: Vitest, React Testing Library and Playwright. Add only the minimum dependencies needed for actual Phase 1 source files.
+- Use the existing agreed lint/format conventions. Do not introduce a second formatter or duplicate overlapping checks.
+- CI runs on pull requests and pushes to the default branch. It performs checks only; no deployment.
+- Do not install dependencies until the repository's exact baseline versions and lockfile are committed in the implementation change.
+
+## Acceptance criteria
+
+- A clean checkout can install deterministically using the documented pinned runtime and package manager.
+- Lint, format-check, type-check and available component/browser smoke tests have documented commands.
+- CI uses the same runtime and frozen lockfile install as local instructions.
+- CI fails on a deliberately failing check (verified in a safe test change or documented workflow test).
+- No secrets, paid services, deployment credentials or production data are used.
+- The implementation report distinguishes checks actually executed from checks not yet applicable because no application component exists.
+
+## Exclusions
+
+No backend, database, API, authentication, production authorization, real payment, POS, hosting, deployment, Phase 2 business modules, repository visibility changes or paid tooling.
+
+## Implementation note
+
+The official Node.js release schedule identifies Node.js 26 as Active LTS and the Node.js download page lists v26.14.0 as the current LTS patch on the date checked. Pin the exact patch actually selected for the implementation commit and re-check it before committing. Sources:
+- https://nodejs.org/en/about/previous-releases
+- https://nodejs.org/en/download/current/
+
+## Gate
+
+P1-09 is approved and implementation is authorized by the owner-reported joint decision dated 2026-12-04. Completion requires committed configuration, lockfile and successful recorded checks; approval alone is not completion.
