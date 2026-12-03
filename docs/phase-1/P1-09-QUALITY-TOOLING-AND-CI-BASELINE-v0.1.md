@@ -27,9 +27,9 @@ Provide repeatable local and CI checks for the Phase 1 frontend foundation. Tool
 
 ## Baseline decisions
 
-- Node.js must be an exact supported LTS patch, verified against the official Node.js release schedule at implementation time. Do not use an alpha/current prerelease.
-- Use pnpm as the approved package manager baseline from P1-01; pin its exact version through the repository's packageManager field and Corepack workflow.
-- Use the previously approved test baseline: Vitest, React Testing Library and Playwright. Add only the minimum dependencies needed for actual Phase 1 source files.
+- Pin Node.js **26.14.0** in `.nvmrc` and `package.json` engines. The official Node.js release page lists v26.14.0 as the current LTS patch on 2026-12-04; Node.js 26 is the Active LTS line. Re-check before implementation commit and do not use an alpha/current prerelease.
+- Pin pnpm **12.26.0** in the `packageManager` field and Corepack workflow. pnpm's official release record lists 12.26.0 on 2026-12-02. Use this exact version unless a reproducible compatibility blocker is found; any change requires a recorded reason and partner approval.
+- Use the previously approved test baseline: Vitest, React Testing Library and Playwright. Select exact compatible stable dependency versions (no prereleases or floating ranges), document the selected versions, and commit the generated pnpm lockfile. Add only the minimum dependencies needed for actual Phase 1 source files.
 - Use the existing agreed lint/format conventions. Do not introduce a second formatter or duplicate overlapping checks.
 - CI runs on pull requests and pushes to the default branch. It performs checks only; no deployment.
 - Do not install dependencies until the repository's exact baseline versions and lockfile are committed in the implementation change.
@@ -49,7 +49,7 @@ No backend, database, API, authentication, production authorization, real paymen
 
 ## Implementation note
 
-The official Node.js release schedule identifies Node.js 26 as Active LTS and the Node.js download page lists v26.14.0 as the current LTS patch on the date checked. Pin the exact patch actually selected for the implementation commit and re-check it before committing. Sources:
+The official Node.js release schedule identifies Node.js 26 as Active LTS and the Node.js download page lists v26.14.0 as the current LTS patch on the date checked. The official pnpm release page lists 12.26.0 as released on 2026-12-02. Sources:
 - https://nodejs.org/en/about/previous-releases
 - https://nodejs.org/en/download/current/
 
