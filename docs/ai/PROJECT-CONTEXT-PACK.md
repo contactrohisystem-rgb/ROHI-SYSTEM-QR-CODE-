@@ -65,7 +65,7 @@ Use shared semantic design tokens, not invented colours. Light and dark interfac
 7. Phase 6 — frontend/backend integrations.
 8. Phase 7 — hardening and pilot readiness.
 
-CURRENT GATE: Planning/documentation only. The project owner has reported joint Phase 0 approval, but Phase 0 closure criteria still require reconciliation. The complete Phase 1 scope is not yet approved and explicit written authorization to implement Phase 1 is not recorded. Therefore, do not write application code, install dependencies, scaffold, configure CI, make purchases or change repository settings. Do not create backend implementation during Phases 1–3. Approval of an individual P1-x planning document is not implementation authorization.
+CURRENT GATE (2026-12-04): Phase 0 closure and Phase 1 implementation authorization are recorded in docs/phase-0/PHASE-0-AND-PHASE-1-GATE-RECONCILIATION-2026-12-04.md, based on joint approval reported by the project owner. P1-09 is approved and implementation-authorized; P1-10 is the next work item. Approval is not evidence of implementation completion or passing tests. Continue frontend-only work within the approved Phase 1 scope. No backend, production auth/authorization, live payments, POS, deployment, purchases, Phase 2 modules or repository visibility/settings changes are authorized.
 
 ## 7. Phase 1 planning decisions
 - P1-01: pin exact Node.js runtime and exact dependency versions; commit the package-manager lockfile; document reproducible setup and verification. No installation yet.
@@ -75,7 +75,7 @@ CURRENT GATE: Planning/documentation only. The project owner has reported joint 
 - P1-05: responsive global shell/navigation approved. Staff mobile navigation uses an inline, non-modal disclosure; context label is static/non-interactive; shell chrome is non-sticky by default.
 - P1-06: role layouts/navigation approved. Manager: Overview, Orders, Tables & QR, Menu, Takeaway & Delivery, Reports, Team & Settings. Waiter: Active Orders, Tables, Service Requests, Bills. Kitchen: Kitchen Queue, In Preparation, Ready, Order History. These are presentation structures, not production authorization.
 - P1-07: jointly approved for planning on 2026-12-03, as reported by the project owner. Customer route /r/[restaurantSlug]. Staff routes /app/[restaurantSlug]/manager, /waiter and /kitchen. restaurantSlug is public demo context only, never a security boundary. Typed synthetic restaurant/branch context behind mock-service boundary. Unknown slug gives localized not-found; service failure gives safe error; no silent fallback. Portuguese default, English supported, MZN currency. No backend, database, API, persistence, auth, authorization or live data.
-- P1-08 is the next planning item: reusable loading, empty, error, offline/poor-connection and confirmation patterns. Its proposal must be reviewed before being treated as approved.
+- P1-08 reusable loading, empty, error, offline/poor-connection and confirmation patterns remain required Phase 1 scope, governed by P1-03 and the approved Phase 0 UX agreement. No standalone P1-08 file was present at the gate audit; do not claim a separate P1-08 document approval.
 
 ## 8. Proposed Phase 1 scope
 The proposed output is a running frontend foundation: pinned app setup, design tokens, accessible primitives, responsive shells, role layout variants, customer shell, route conventions, typed mock-service boundary, synthetic fixtures, reusable UI states, lint/format/type-check/test setup and documentation.
