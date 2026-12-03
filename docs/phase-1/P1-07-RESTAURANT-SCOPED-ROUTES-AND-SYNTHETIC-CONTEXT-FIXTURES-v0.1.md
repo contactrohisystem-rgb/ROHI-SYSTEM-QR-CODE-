@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Version | v0.1 — DRAFT FOR BOTH PARTNERS' REVIEW |
+| Version | v0.1 — APPROVED FOR PLANNING |
 | Prepared | 2026-12-03 |
 | Phase | Phase 1 — Frontend Foundation |
 | Depends on | Approved P1-01 through P1-06 planning decisions |
-| Status | Planning proposal only; no implementation authorized |
+| Status | Approved planning decision; no implementation authorized |
 
 ## 1. Purpose
 
@@ -168,9 +168,9 @@ The role segment selects a presentation layout only in Phase 1. It does not prov
 
 The public customer route /r/[restaurantSlug] uses the lightweight customer shell and must not inherit the staff sidebar or staff navigation.
 
-## 9. Minimum acceptance checklist
+## 9. Approved acceptance contract
 
-P1-07 is ready for implementation planning when both partners confirm:
+The partners approved the following P1-07 planning contract:
 
 1. Customer and staff route families are distinct and use the proposed route patterns.
 2. restaurantSlug is consistently named and is explicitly not a security boundary.
@@ -204,8 +204,8 @@ Approval closes P1-07 as a planning specification only. It does not authorize co
 
 Phase 0 closure criteria remain to be reconciled, and the complete Phase 1 scope remains a draft. Before implementation, both partners must approve the complete Phase 1 scope and separately provide explicit written authorization to implement Phase 1.
 
-## 12. Review instructions
+## 12. Approval record
 
-Both partners should review this v0.1 proposal and reply **APPROVE**, **AMEND** or **DEFER**. Record requested changes before approval. Joint approval will be documented as reported by the project owner unless both partners independently provide their own written attestations.
+P1-07 v0.1 was approved for planning on 2026-12-03. The project owner reports that both partners reviewed and approved this exact revision. The approval provenance and limitations are recorded in [P1-07 Partner Approval Record](P1-07-PARTNER-APPROVAL-RECORD-2026-12-03.md).
 
-**Current status: P1-07 v0.1 awaiting partner review; no implementation authorized.**
+**Current status: APPROVED FOR PLANNING. No implementation authorized.**
