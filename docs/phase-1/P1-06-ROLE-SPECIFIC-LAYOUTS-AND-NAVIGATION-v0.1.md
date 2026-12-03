@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Version | v0.1 — DRAFT FOR BOTH PARTNERS' REVIEW |
+| Version | v0.1 — APPROVED FOR PLANNING |
 | Prepared | 2026-12-03 |
 | Phase | Phase 1 — Frontend Foundation |
 | Depends on | Approved P1-01, P1-02, P1-03, P1-04 and P1-05 planning decisions |
-| Status | Planning proposal only; no implementation authorized |
+| Status | Approved planning decision; no implementation authorized |
 
 ## 1. Purpose
 
@@ -158,4 +158,6 @@ Phase 0 closure criteria remain outstanding, and the complete Phase 1 scope rema
 
 Both partners should review this v0.1 proposal and reply **APPROVE**, **AMEND** or **DEFER**. Record requested changes before approval. Joint approval will be documented as reported by the project owner unless both partners independently provide their own written attestations.
 
-**Current status: P1-06 v0.1 awaiting partner review; no implementation authorized.**
+P1-06 v0.1 was jointly approved for planning as reported by the project owner on 2026-12-03. See [P1-06 Partner Approval Record](P1-06-PARTNER-APPROVAL-RECORD-2026-12-03.md).
+
+**Current status: P1-06 v0.1 approved for planning; no implementation authorized.**
