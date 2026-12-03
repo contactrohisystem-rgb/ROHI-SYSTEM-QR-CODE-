@@ -2,11 +2,15 @@
 
 | Field | Value |
 |---|---|
-| Version | v0.1 — PROPOSAL FOR BOTH PARTNERS' REVIEW |
+| Version | v0.1 — APPROVED PLANNING DECISION |
 | Prepared | 2026-12-03 |
-| Status | Draft; planning only |
+| Status | Approved by both partners as reported by the project owner; planning only |
 | Phase | Phase 1 — Frontend Foundation |
 | Depends on | Approved P1-01 and P1-02 decisions |
+
+## Approval record
+
+Both partners' careful review and approval were confirmed by the project owner on 2026-12-03. See [P1-03 Partner Approval Record](./P1-03-PARTNER-APPROVAL-RECORD-2026-12-03.md). This is recorded as owner-reported joint approval, not as two separately collected electronic signatures.
 
 ## 1. Purpose
 
@@ -165,4 +169,4 @@ P1-03 should be accepted only when both partners agree that:
 
 P1-03 is a design-system planning proposal only. It does not authorize coding, package installation, scaffolding or changes to the repository's application source. Any implementation must wait for the complete Phase 1 approval and explicit written implementation authorization from both partners, after Phase 0 closure requirements are reconciled.
 
-**Current status: proposal for both partners' review.**
+**Current status: approved planning decision. No implementation is authorized.**
