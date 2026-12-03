@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Version | v0.1 — DRAFT FOR BOTH PARTNERS' REVIEW |
+| Version | v0.1 — APPROVED FOR PLANNING |
 | Prepared | 2026-12-03 |
 | Phase | Phase 1 — Frontend Foundation |
 | Depends on | Approved P1-01 through P1-07 planning decisions |
-| Status | Planning proposal only; no implementation authorized |
+| Status | Approved planning decision; implementation remains blocked by project-level gates |
 
 ## 1. Purpose
 Define consistent, accessible, reusable frontend patterns for loading, empty, error, poor-connection/offline and confirmation states. These patterns support the Phase 1 shell and mock-service demonstrations; they do not implement business modules, offline ordering or backend behavior.
