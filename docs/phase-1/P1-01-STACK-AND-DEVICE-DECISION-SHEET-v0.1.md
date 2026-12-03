@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Version | v0.1 — PROPOSAL FOR BOTH PARTNERS |
+| Version | v0.1 — APPROVED FOR PLANNING |
 | Date | 2026-12-03 |
 | Work item | P1-01 — Confirm stack, package manager, supported browsers and initial device matrix |
-| Status | NOT APPROVED — no implementation authorization |
+| Status | APPROVED — planning baseline only; no implementation authorization |
 | Governing documents | Phase 0 Closure Package v1.2; Phase 1 Scope Draft v0.1; UX & Functional Specification v0.3 |
 
 ## Purpose
@@ -101,7 +101,7 @@ For each item, record APPROVE, AMEND or DEFER, plus the rationale for any amendm
 
 ## G. Gate and next action
 
-P1-01 is complete only after both partners record their decisions. The decisions must be copied into the canonical GitHub decision record and Notion plan.
+P1-01 is approved for planning. The partner decision record documents the owner-reported joint approval and the accepted working baseline.
 
 **This document does not authorize implementation.** Phase 1 remains blocked until:
 - Phase 0 closure criteria are satisfied or explicitly deferred with partner rationale;
