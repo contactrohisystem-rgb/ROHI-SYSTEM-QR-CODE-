@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Version | v0.2 — REVISED AFTER REVIEW; AWAITING PARTNER CONFIRMATION |
+| Version | v0.2 — APPROVED |
 | Prepared | 2026-12-03 |
 | Reviewed revision | v0.1 |
 | Revision basis | Approve with minor revisions; companion review-record verdict: approved as written |
 | Phase | Phase 1 — Frontend Foundation |
 | Depends on | P1-01, P1-02 and P1-03 approved planning decisions |
-| Status | Planning proposal only; no implementation authorized |
+| Status | Approved planning standard; implementation not authorized |
 
 ## 1. Purpose
 
@@ -243,15 +243,17 @@ Both partners should confirm:
 7. P1-03 remains authoritative for design tokens and token consumption.
 8. The engineering baseline verification evidence is clear and consistent with P1-01.
 
-## 11. Gate and revision record
+## 11. Approval and revision record
 
 P1-04 v0.2 incorporates the review of v0.1: priority tiers and an explicit do-not-build list were added; token consumption was tied back to P1-03; the dialog focus contract was tightened; §6 was converted into a minimum-test gate with an axe-based tooling expectation but no installation approval; and the engineering-baseline verification evidence was named.
 
 **Reviewed revision:** v0.1.  
-**Current revision:** v0.2 — revised after review; awaiting both partners' confirmation.
+**Approved revision:** v0.2 — jointly approved as reported by the project owner on 2026-12-03.
 
-Confirmation of v0.2 would approve this planning standard only; it would not authorize coding, package installation, scaffolding or purchases.
+**Partner approval record:** [P1-04 Partner Approval Record](P1-04-PARTNER-APPROVAL-RECORD-2026-12-03.md).
+
+This approval closes P1-04 as a planning decision only. It does not authorize coding, package installation, scaffolding, CI setup or purchases.
 
 Phase 0 closure criteria remain outstanding. The complete Phase 1 scope remains a draft and must be approved by both partners. Both partners must separately provide explicit written implementation authorization before any Phase 1 implementation begins.
 
-**Current status: revised proposal awaiting both partners' confirmation.**
+**Current status: P1-04 v0.2 approved for planning; implementation remains unauthorized.**
