@@ -1,12 +1,14 @@
 # ROHI SYSTEM — AI Developer Instructions
 
 ## Project identity
+
 - Product: ROHI SYSTEM, an independent restaurant technology platform for Mozambique.
 - Repository: https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-
 - Default branch: main.
 - This is the restaurant-platform repository, separate from the ROHI SYSTEM marketing/website repository. Do not modify the latter unless explicitly instructed.
 
 ## Mandatory starting point and source of truth
+
 1. Read docs/ai/PROJECT-CONTEXT-PACK.md first for self-contained project context and current gate.
 2. Read relevant specifications listed in that context pack before each task.
 3. Read and follow this AGENTS.md file.
@@ -14,6 +16,7 @@
 5. If repository documents conflict, stop and identify exact conflicting statements/files. Do not silently choose.
 
 ## Non-negotiable phase gates
+
 1. Phase 0 — product, UX, technical, operational and partner agreements.
 2. Phase 1 — frontend foundation only.
 3. Phase 2 — frontend business modules, one at a time.
@@ -23,12 +26,14 @@
 7. Phase 6 — frontend/backend integrations.
 8. Phase 7 — hardening and pilot readiness.
 
-CURRENT GATE (2026-12-04): Phase 0 is recorded closed for planning purposes, and Phase 1 scope/implementation authorization is recorded as joint approval reported by the project owner in docs/phase-0/PHASE-0-AND-PHASE-1-GATE-RECONCILIATION-2026-12-04.md. P1-09 is approved and implementation-authorized; P1-10 is the next work item. This is not evidence that P1-09 is implemented or passing. Continue frontend-only work; no backend, production auth/authorization, real payments, POS, deployment, purchases or Phase 2 modules. Do not change repository visibility/settings without explicit approval. Follow the P1-09 and P1-10 specs and record actual checks only.
+CURRENT GATE (2026-12-04): Phase 0 is recorded closed for planning purposes, and Phase 1 scope/implementation authorization is recorded as joint approval reported by the project owner in docs/phase-0/PHASE-0-AND-PHASE-1-GATE-RECONCILIATION-2026-12-04.md. P1-09 is approved, implementation-authorized and PARTIALLY COMPLETE: the quality tooling baseline (19 files) is committed on main (commit ae34ef7) with local verification recorded in docs/phase-1/P1-09-IMPLEMENTATION-REPORT-2026-12-04.md, while the pnpm-lock.yaml and .github/workflows/ci.yml commits remain blocked pending owner action (the integration cannot write workflow files or transfer the 169,978-byte lockfile in one call); no CI has run and no CI result may be claimed. P1-10 is the next work item and is not started; it requires partner review before implementation. Continue frontend-only work; no backend, production auth/authorization, real payments, POS, deployment, purchases or Phase 2 modules. Do not change repository visibility/settings without explicit approval. Follow the P1-09 and P1-10 specs and record actual checks only.
 
 ## Product scope
+
 The long-term product is a configurable restaurant/hospitality operations and customer-experience platform supporting dine-in, takeaway, counter and delivery. The initial prototype is a single synthetic restaurant demonstration with multi-tenant-shaped frontend boundaries. The demonstration covers manager menu/table setup, customer QR browsing and order submission, waiter handling, kitchen preparation/readiness, waiter service, bill display and simulated payment status. Simulated payment must never be represented as real payment. Later capabilities require their own approved phase and scope.
 
 ## Engineering rules
+
 - Prefer simple, maintainable and secure solutions over premature complexity.
 - Keep secrets, API keys, passwords and private credentials out of source control.
 - Frontend route slugs and role-oriented layouts are not authentication, authorization or tenant-isolation controls.
@@ -42,9 +47,11 @@ The long-term product is a configurable restaurant/hospitality operations and cu
 - Do not make irreversible production changes without explicit approval.
 
 ## Version and dependency discipline
+
 When implementation is explicitly authorized, pin the exact Node.js runtime version, pin exact direct dependency versions, commit the package-manager lockfile, document reproducible setup and verification commands, and keep CI runtime aligned with the pinned Node.js version. Do not install or upgrade dependencies before implementation authorization.
 
 ## AI development workflow
+
 1. Confirm approved phase and relevant repository requirements.
 2. State intended scope, exclusions and acceptance criteria.
 3. Inspect the existing repository before editing.
@@ -56,6 +63,7 @@ When implementation is explicitly authorized, pin the exact Node.js runtime vers
 AI-generated work must be reviewed by the human project owners. Do not make product, commercial, legal, partnership or payment-provider decisions on their behalf.
 
 ## Git workflow
+
 - Work in this repository only for the restaurant platform.
 - Use descriptive branches and commit messages when asked to implement.
 - Do not force-push, delete branches, rewrite history or change repository settings without explicit approval.
