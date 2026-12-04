@@ -2,137 +2,70 @@
 
 | Field | Value |
 | --- | --- |
-| Work item | P1-10 (deliverable 4 of `P1-10-DOCUMENTATION-DEMO-AND-REVIEW-v0.1.md`) |
-| Version | v0.1 |
+| Work item | P1-10 — documentation, demo and partner review |
+| Version | v0.2 — Phase 1 implementation evidence |
 | Date | 2026-12-04 |
-| Recorded commit | `f56bd25` (`main`); local re-verification also at `f56bd25` |
-| Status | Prepared 2026-12-04; pending partner review |
+| Working branch | `phase-1-foundation-completion` |
+| Pull request | [#3 — Phase 1 frontend foundation](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/pull/3) |
+| Status | Technical CI evidence recorded; partner review pending |
 
-## CI workflow (committed and active)
+## CI workflow
 
-`.github/workflows/ci.yml` — workflow name `CI`; triggers: every `pull_request` and every
-`push` to `main`. A push to any other branch alone does **not** trigger CI. Single job
-`quality` ("Quality baseline (Node 26.14.0, pnpm 12.26.0)") on `ubuntu-latest`, steps in
-order:
+`.github/workflows/ci.yml` is committed on `main` and triggers on every pull request and every push to `main`. It uses Node.js 26.14.0 and pnpm 12.26.0, runs a frozen-lockfile install, lint, Prettier check, TypeScript check, component tests, installs Playwright Chromium, then builds and runs the production browser suite.
 
-1. Checkout
-2. Install pnpm 12.26.0 (pnpm/action-setup@v4)
-3. Install Node.js 26.14.0 (actions/setup-node@v5, version from `.nvmrc`, pnpm cache)
-4. `pnpm install --frozen-lockfile`
-5. `pnpm lint`
-6. `pnpm format:check`
-7. `pnpm typecheck`
-8. `pnpm test`
-9. `pnpm exec playwright install --with-deps chromium`
-10. `pnpm test:e2e` (build + serve + browser smoke)
+The workflow is check-only: no deployment, publishing, secrets, production data or paid services. No check uses `continue-on-error`.
 
-The workflow is **check-only**: no deployment, publishing, secrets, production data or
-paid services, and no `continue-on-error` on any gate.
+## CI evidence — actual runs
 
-## CI evidence (recorded runs)
-
-| Run | Commit | Date | Result |
+| Purpose | Run | Commit | Result |
 | --- | --- | --- | --- |
-| 47339257956 | `f56bd25` (main) | 2026-12-04 | Success — every check green |
+| P1-09 baseline on main | [47339257956](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/actions/runs/47339257956) | `f56bd25` | Green — all checks passed |
+| Phase 1 implementation | [47400173100](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/actions/runs/47400173100) | `9081f5b` | Green — install, lint, format, typecheck, component tests, production build and 36/36 browser tests |
+| Controlled red probe | [47400554587](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/actions/runs/47400554587) | `710a7ed` | Expected red — the temporary deliberate component assertion failed; the component-test gate stopped CI |
+| Recovery after probe removal | [47400703689](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/actions/runs/47400703689) | `7b639e3` | Green — all checks passed and 36/36 browser tests passed |
 
-URL: https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/actions/runs/47339257956
+The red probe was executed on the existing pull-request branch only. The temporary test file was removed in the recovery commit. `main` was not modified by the probe. No additional task branch was created.
 
-Notes: one informational runner warning was printed ("Node.js 20 is deprecated, actions
-targeting Node.js 20 being forced to run on Node.js 24") — a GitHub-hosted-runner notice
-about action internals, not a project failure; tracked as defect-log item D-001. Runs
-executed after 2026-12-04 (for example, the commits that delivered this documentation set)
-must be read from the Actions history at their own run IDs; only executed runs may be cited.
+## Automated component and browser coverage
 
-## Local verification record (P1-10 preparation, 2026-12-04)
+Component suite: 8 tests across two test files, using Vitest, React Testing Library and jsdom.
 
-Environment: clean `git clone` of `main` at exactly
-`f56bd2519aa5afe1bbe1b9ba7d2c08cefe775320`; Node.js v26.14.0 (official binary); pnpm
-12.26.0. Executed results:
+Playwright: 9 scenarios run against four Chromium projects (36 total):
+- 360×800 — low-end mobile
+- 390×844 — standard mobile
+- 768×1024 — tablet
+- 1366×768 — desktop
 
-| Command | Result | Notes |
-| --- | --- | --- |
-| `pnpm install --frozen-lockfile` | exit 0 | 6.2 s; lockfile up to date, resolution skipped |
-| `pnpm lint` | exit 0 | ESLint, no findings |
-| `pnpm format:check` | exit 0 | all files conform |
-| `pnpm typecheck` | exit 0 | `tsc --noEmit`, strict |
-| `pnpm test` | exit 0 | 3/3 component tests passed |
-| `pnpm build` | exit 0 | production build |
-| `pnpm test:e2e` | exit 0 | 4/4 browser smoke runs passed (2 specs × 2 viewports, 3.1 s) |
-| `pnpm check` | exit 0 | combined gate |
-| `pnpm dev` | HTTP 200 | booted, served title "ROHI SYSTEM", stopped cleanly |
-| `pnpm start` | exercised | via the Playwright webServer started by `pnpm test:e2e` |
-| `pnpm vitest` (watch mode) | not executed | interactive watch mode; same runner as `pnpm test` |
-| `pnpm format:write` | not executed | modifies files; local convenience only |
-
-No retries were needed in this session. History note: the earlier P1-09 local verification
-recorded one environment-only e2e retry (sandbox Chromium reinstall), documented in the
-P1-09 reports; CI itself has never needed a retry.
-
-## Browser and device matrix
-
-Automated (Playwright, Chromium pinned by @playwright/test 1.65.2; local run used Chromium
-Headless Shell 159.0.8154.6):
-
-| Project | Viewport | Origin |
-| --- | --- | --- |
-| mobile-low-end | 360×800 | P0 low-end Android class, P1-01 device matrix |
-| desktop | 1366×768 | P0 desktop class, P1-01 device matrix |
-
-Configuration: `workers 1`, `retries 0`, 30 s test timeout, list reporter; webServer
-`pnpm start` on http://localhost:3000 (120 s timeout).
-
-Not automated: other browsers and the wider P1-01 device classes (manual review only until
-later work items). Not coverable yet: role layouts and customer routes (not implemented).
+Scenarios cover Portuguese default copy, English copy and document language, manager/waiter/kitchen role shells, customer shell, deterministic mock-service error, unknown restaurant slug, responsive navigation presentation and horizontal-overflow checks across the home/customer/manager routes.
 
 ## How to interpret CI failures
 
-A red run is a real failure: the workflow has no `continue-on-error` and no skipped step.
-Report only runs actually executed, with run IDs.
+A red run is a real failure. The deliberate probe demonstrates that a failing component test stops the pipeline before browser tests. The recovery run demonstrates the pipeline returns green after the temporary failing test is removed.
 
 | Failing step | Meaning | First local equivalent |
 | --- | --- | --- |
-| Install (frozen-lockfile) | `package.json` and `pnpm-lock.yaml` disagree | run `pnpm install` locally, review the lockfile diff, commit manifest + lockfile together |
-| Lint | ESLint rule violations | `pnpm lint` |
-| Format check | files not Prettier-conformant | `pnpm format:write`, review the diff, commit |
-| Type check | TypeScript strict errors | `pnpm typecheck` |
-| Component tests | user-visible behaviour regression | `pnpm test` |
+| Frozen install | manifest and lockfile disagree | `pnpm install --frozen-lockfile` |
+| Lint | ESLint violations | `pnpm lint` |
+| Format | files are not Prettier-conformant | `pnpm format:write`, review the diff |
+| Type check | strict TypeScript errors | `pnpm typecheck` |
+| Component tests | component behavior regression | `pnpm test` |
 | Playwright install | runner/browser environment issue | `pnpm exec playwright install chromium` |
-| Browser smoke (`test:e2e`) | build, production-server or smoke-expectation failure | `pnpm build && pnpm start`, then `pnpm exec playwright test` |
+| Browser smoke | build, production-server or browser expectation failure | `pnpm test:e2e` |
 
-## Known limitations (quality scope)
+## Known limitations
 
-- Automated accessibility checks (axe) and localisation coverage land with the
-  component/shell work items.
-- Playwright automates Chromium only.
-- The application surface is a single root page; deeper flows are not yet automatable.
-- Fonts pending the licensing decision (system stack active); final typography review is
-  pending that decision.
+- Playwright covers Chromium only; Firefox, WebKit and real-device/browser testing remain manual.
+- Automated axe checks were not added; no accessibility dependency was authorized. Semantic markup, keyboard focus styling and component tests exist, but manual keyboard and assistive-technology review remains outstanding.
+- Manrope and JetBrains Mono are not bundled pending the font-asset licensing decision; the approved system fallback stack is active.
+- All application data is synthetic. No backend, database, authentication, authorization, persistence, real order processing, payments, POS, delivery dispatch or production tenant isolation exists.
+- Role routes select presentation only. Disabled navigation entries are not working business modules.
+- The customer route is a shell preview only; it does not display a live menu, basket or submit an order.
 
-## Pending acceptance items
+## Remaining acceptance
 
-1. **Red-light probe (intentional-failure run) — not executed.** Purpose: prove CI fails
-   when the code fails (the "red" element of the green/red/green evidence chain; the green
-   elements are recorded above). Procedure (owner decision required before execution):
-   1. Create a temporary branch off `main`.
-   2. Introduce one deliberate, obvious quality failure (for example, a single ESLint
-      violation) in a commit message clearly marked "intentional failure probe — never
-      merge".
-   3. Open a pull request from that branch (a push to a non-main branch alone does not
-      trigger CI; the workflow fires on `pull_request` and pushes to `main`).
-   4. Observe the expected red run on the PR and record its run ID.
-   5. Close the PR without merging and delete the branch.
-   It is pending instead of executed because AGENTS.md requires explicit approval before
-   deleting branches, and the agent will not take branch/PR lifecycle actions unilaterally.
-   The probe must **never** run against `main`.
-2. **PR #2 disposition.** Open PR #2 ("docs(p1-09): implementation report — tooling
-   baseline verified; lockfile/CI commits blocked (owner action required)", head `33100f1`)
-   predates the final reports that already live on `main` and is recorded as
-   `mergeable_state: dirty`. Recommendation recorded for the owners: review, then close
-   without merging.
+1. Both partners must review the actual Phase 1 demo and record findings and written Phase 1 completion decisions in the partner review record.
+2. Complete manual keyboard, zoom/reflow and assistive-technology review.
+3. Resolve the font licensing decision before bundling Manrope or JetBrains Mono.
+4. Close the obsolete PR #2 without merging and remove stale task branches after preserving their audit history; keep only the single current working branch during implementation.
 
-## Related documents
-
-`P1-09-QUALITY-TOOLING-AND-CI-BASELINE-v0.1.md` (specification),
-`P1-09-FRONTEND-QUALITY-TOOLING-AND-VERIFICATION-STRATEGY-v0.1.md`, the P1-09
-implementation report and final completion report, and the P1-10 defect log and demo script
-(same date).
+Phase 2 remains blocked until partner review, blocking findings and written Phase 1 completion approval are recorded.

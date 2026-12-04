@@ -2,69 +2,72 @@
 
 | Field | Value |
 | --- | --- |
-| Work item | P1-10 (deliverable 6 of `P1-10-DOCUMENTATION-DEMO-AND-REVIEW-v0.1.md`) |
-| Version | v0.1 |
+| Work item | P1-10 |
+| Version | v0.2 — foundation implementation review |
 | Date | 2026-12-04 |
-| Status | Prepared; to be executed by the partners during review |
+| Status | Ready for partner review; CI evidence is recorded; partner decisions remain pending |
 
-How to use: work top to bottom during the demo; mark each item Pass / Fail / Not yet
-applicable (pending implementation); record failures in the defect log and the partner
-review record.
+Mark each item Pass / Fail / Not yet applicable and record findings in the defect log. Do not pre-mark an item as passed without observing it.
 
 ## Scope and truthfulness
 
-| # | Item | How to check | Status (2026-12-04) |
-| --- | --- | --- | --- |
-| 1 | No backend / database / API / persistence | inspect the repository: a Next.js app with a single root page; no API routes, no server data code, no data libraries in `package.json` | Verified |
-| 2 | No real authentication / authorization | no auth code present; routes are presentation only | Verified |
-| 3 | No Phase 2 modules (orders, payments, POS…) | inspect `src/` — single root page | Verified |
-| 4 | Synthetic-data statement visible and truthful | root page summary (Portuguese) | Verified |
-| 5 | Simulated payment never presented as real | no payment UI exists yet | Verified (nothing to mislabel) |
+- [ ] Application clearly states that all data is synthetic.
+- [ ] No backend, database, API, persistence, authentication or authorization is present.
+- [ ] No real orders, payments, POS, delivery dispatch or production operations are implied.
+- [ ] Role routes are presentation-only; placeholder navigation is disabled and labelled.
+- [ ] Customer shell states clearly that no order has been created or submitted.
+- [ ] Unknown restaurant slugs do not fall back to another restaurant.
 
-## Responsiveness
+## Routes and context
 
-| # | Item | How to check | Status (2026-12-04) |
-| --- | --- | --- | --- |
-| 6 | Root page fits 360×800 without horizontal scroll | e2e overflow assertion + manual resize | Verified |
-| 7 | Root page at desktop 1366×768 | e2e + manual | Verified |
-| 8 | Role and customer layouts responsive | pending implementation | Not yet applicable (P1-05…P1-07) |
+- [ ] `/` renders the Phase 1 overview.
+- [ ] `/r/rohi-demo` renders the customer shell.
+- [ ] `/app/rohi-demo/manager` renders manager navigation.
+- [ ] `/app/rohi-demo/waiter` renders waiter navigation.
+- [ ] `/app/rohi-demo/kitchen` renders kitchen navigation.
+- [ ] `/r/not-a-real-restaurant` returns not found.
+- [ ] `/r/rohi-demo-error` shows a safe mock-service error state.
 
-## Keyboard and focus
+## Responsive behavior
 
-| # | Item | How to check | Status (2026-12-04) |
-| --- | --- | --- | --- |
-| 9 | Keyboard/focus behaviour of interactive controls | tab through the page | Not yet applicable — no interactive controls implemented yet (P1-04 primitives pending) |
+- [ ] 360×800 — no horizontal overflow; customer and staff shells usable.
+- [ ] 390×844 — no clipping or overlapping content.
+- [ ] 768×1024 — inline, non-modal staff navigation disclosure works.
+- [ ] 1366×768 — staff sidebar and main content remain readable.
+- [ ] Intermediate widths and zoom/reflow manually reviewed.
 
-## Labels and semantics
+## Keyboard and accessibility
 
-| # | Item | How to check | Status (2026-12-04) |
-| --- | --- | --- | --- |
-| 10 | Page language `pt` correct | e2e language assertion (`document.documentElement.lang`) | Verified |
-| 11 | Heading structure (H1) meaningful | component test + visual | Verified |
-| 12 | Status not communicated by colour alone | review any status UI | Not yet applicable (status UI pending P1-08) |
+- [ ] Skip link is first in the tab order and reaches the main landmark.
+- [ ] All links and controls have visible focus and meaningful accessible names.
+- [ ] Current navigation item is programmatically identified.
+- [ ] Disabled navigation placeholders cannot be activated.
+- [ ] Form controls have persistent labels and associated hint/error text.
+- [ ] Status is not conveyed by colour alone.
+- [ ] Reduced-motion preference is respected.
+- [ ] Manual screen-reader/assistive-technology spot check completed.
+- [ ] No automated axe result is claimed unless an approved tool is added and run.
 
-## States
+## Quality evidence
 
-| # | Item | How to check | Status (2026-12-04) |
-| --- | --- | --- | --- |
-| 13 | Loading / empty / error / poor-connection / confirmation patterns | trigger each state | Not yet applicable (P1-08 implementation pending) |
+- [ ] Frozen-lockfile install succeeds on the pinned Node/pnpm versions.
+- [ ] Lint passes.
+- [ ] Format check passes.
+- [ ] Type check passes.
+- [ ] Component tests pass.
+- [ ] Production build passes.
+- [ ] Playwright smoke suite passes.
+- [ ] CI run URL and commit SHA recorded.
+- [x] Intentional failure probe and recovery evidence recorded (runs 47400554587 and 47400703689).
 
-## Documentation and reproducibility
+## Documentation and partner gate
 
-| # | Item | How to check | Status (2026-12-04) |
-| --- | --- | --- | --- |
-| 14 | README followable from a clean checkout | follow it literally | Verified 2026-12-04 (recorded in the quality reference) |
-| 15 | Documented commands match reality | run each | Verified 2026-12-04 |
-| 16 | Documentation links resolve | click through the P1-10 set | Verified at preparation |
-| 17 | CI evidence recorded with run IDs | quality reference | Verified (green run 47339257956) |
+- [ ] README setup instructions followed from a clean checkout.
+- [ ] Demo script followed without implying non-existent functionality.
+- [ ] Implementation report reviewed.
+- [ ] Defects recorded and blocking findings resolved.
+- [ ] Partner 1 review and written decision recorded.
+- [ ] Partner 2 review and written decision recorded.
+- [ ] Phase 1 completion sign-off recorded by both partners.
 
-## Open items to close before Phase 1 completion
-
-- Red-light CI probe (owner decision; procedure in the quality reference)
-- PR #2 disposition (owner review; recommendation: close without merging)
-- Font-asset licensing decision (P1-01 section C rule 5)
-- Decision on sequencing the remaining Phase 1 implementation items (P1-02…P1-08
-  implementations) before Phase 1 closure
-- Joint partner sign-off of the P1-09 reports and this P1-10 documentation set
-
-Sign-off is completed in the partner review record, not here.
+**Phase 2 remains blocked until all blocking findings are resolved and both partners record Phase 1 completion approval.**
