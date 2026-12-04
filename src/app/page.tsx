@@ -24,7 +24,9 @@ export default async function HomePage({
       <header className="topbar topbar--home">
         <PageContainer className="topbar__inner">
           <Link className="brand-lockup" href="/">
-            <span className="brand-mark" aria-hidden="true">R</span>
+            <span className="brand-mark" aria-hidden="true">
+              R
+            </span>
             <span>
               ROHI <strong>SYSTEM</strong>
             </span>
