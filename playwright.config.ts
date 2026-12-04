@@ -17,12 +17,18 @@ export default defineConfig({
   },
   projects: [
     {
-      // P0 low-end Android device class from the P1-01 device matrix.
       name: "mobile-low-end",
       use: { viewport: { width: 360, height: 800 } },
     },
     {
-      // P0 desktop class from the P1-01 device matrix.
+      name: "mobile-standard",
+      use: { viewport: { width: 390, height: 844 } },
+    },
+    {
+      name: "tablet",
+      use: { viewport: { width: 768, height: 1024 } },
+    },
+    {
       name: "desktop",
       use: { viewport: { width: 1366, height: 768 } },
     },
