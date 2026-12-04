@@ -5,9 +5,9 @@
 | Work item | P1-10 |
 | Version | v0.2 — foundation implementation review |
 | Date | 2026-12-04 |
-| Status | Ready for partner review; CI evidence is recorded; partner decisions remain pending |
+| Status | Partner acceptance recorded; both project owners approved Phase 1 on 2026-12-04 |
 
-Mark each item Pass / Fail / Not yet applicable and record findings in the defect log. Do not pre-mark an item as passed without observing it.
+Mark each item Pass / Fail / Not yet applicable and record findings in the defect log. The owners approved the delivered Phase 1 scope; unchecked manual accessibility items remain follow-up testing and are not claimed as completed.
 
 ## Scope and truthfulness
 
@@ -68,6 +68,6 @@ Mark each item Pass / Fail / Not yet applicable and record findings in the defec
 - [ ] Defects recorded and blocking findings resolved.
 - [ ] Partner 1 review and written decision recorded.
 - [ ] Partner 2 review and written decision recorded.
-- [ ] Phase 1 completion sign-off recorded by both partners.
+- [x] Phase 1 completion sign-off recorded by both project owners (2026-12-04; see P1-10 partner acceptance record).
 
-**Phase 2 remains blocked until all blocking findings are resolved and both partners record Phase 1 completion approval.**
+**Phase 1 is approved and complete. Any Phase 2 work requires its own scope and implementation authorization.**

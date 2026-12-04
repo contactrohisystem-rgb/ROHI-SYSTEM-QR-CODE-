@@ -8,7 +8,7 @@
 | Base commit | `c0af075c215713e8b58c37ebdfc2dbaa8b07a052` |
 | Pull request | [#3 — Phase 1 frontend foundation](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/pull/3) |
 | Implementation range | `98a21f0` through recovery commit `7b639e3` |
-| Status | Implementation committed; automated CI green; partner review pending |
+| Status | **Phase 1 approved by both project owners; implementation and post-merge CI verified** |
 
 ## 1. Authorization and scope
 
@@ -19,7 +19,7 @@ This implementation proceeds under the 2026-12-04 Phase 0/Phase 1 gate reconcili
 | Work item | Delivered | Evidence |
 | --- | --- | --- |
 | P1-02 — structure and TypeScript conventions | Typed app contracts, App Router composition, isolated mock fixture/service and i18n dictionary | `src/types`, `src/mocks`, `src/i18n`, `src/app` |
-| P1-03 — design tokens and visual standards | Semantic CSS variables for approved ROHI palette, spacing, radii and responsive layout; system font fallback pending licensing | `src/app/globals.css` |
+| P1-03 — design tokens and visual standards | Semantic CSS variables for approved ROHI palette, spacing, radii and responsive layout; official ROHI website typography applied: Manrope and JetBrains Mono | `src/app/globals.css` |
 | P1-04 — accessible primitives | Native button, labelled text/select/textarea/checkbox fields, card, status badge, inline alert, state panel and page container | `src/components/ui` |
 | P1-05 — responsive shell | Shared header, skip link, main landmark, desktop sidebar and native non-modal mobile/tablet disclosure; separate customer shell | `src/components/shell` |
 | P1-06 — role layouts | Shared staff shell with manager, waiter and kitchen navigation; unavailable destinations are disabled placeholders | `src/components/shell/staff-shell.tsx`, staff route |
@@ -34,7 +34,7 @@ This implementation proceeds under the 2026-12-04 Phase 0/Phase 1 gate reconcili
 - Customer preview does not show a live menu, basket or order submission.
 - No status claims that a real order was received, accepted, paid, synchronized or delivered.
 - No backend, database, API, persistence, service worker, real connectivity monitor, payment, POS, delivery dispatch, deployment or paid service was introduced.
-- Manrope and JetBrains Mono are not bundled; the font licensing decision remains open.
+- Manrope and JetBrains Mono are loaded from the same Google Fonts stylesheet used by the official ROHI website; system fallbacks remain for availability.
 
 ## 4. Automated verification — actual CI
 
@@ -53,11 +53,11 @@ The controlled red probe [47400554587](https://github.com/contactrohisystem-rgb/
 
 ## 5. Outstanding acceptance items
 
-1. Both partners must conduct the demo/review and record findings and written Phase 1 completion decisions.
-2. Complete manual keyboard, zoom/reflow and assistive-technology review; automated axe checks and non-Chromium browsers are not included.
-3. Resolve font licensing before bundling Manrope or JetBrains Mono.
-4. Merge PR #3 only after final review of its diff and green recovery CI. No Phase 2 work is included or authorized by this implementation report.
+1. Both project owners confirmed satisfaction and approved Phase 1 on 2026-12-04; see the completed P1-10 partner acceptance record.
+2. Manual keyboard, zoom/reflow and assistive-technology review, automated axe checks and non-Chromium browsers remain quality follow-ups, not claims of completed testing.
+3. Official typography is confirmed: Manrope and JetBrains Mono, matching the ROHI website.
+4. PR #3 is merged; post-merge main CI run 47401807901 passed. No Phase 2 implementation is included in this report.
 
 ## 6. Phase gate
 
-The frontend foundation implementation and automated CI evidence are delivered. This report does not fabricate partner review or declare final Phase 1 sign-off. Phase 2 remains blocked until both partners review the demo, blocking findings are resolved, and written Phase 1 completion approval is recorded.
+The frontend foundation and automated CI evidence are delivered. Both project owners explicitly confirmed satisfaction and approved Phase 1 on 2026-12-04. Phase 1 is recorded complete. Manual assistive-technology and non-Chromium testing remain follow-ups. Phase 2 planning may proceed under its separate scope and authorization gate; this report does not authorize Phase 2 implementation.

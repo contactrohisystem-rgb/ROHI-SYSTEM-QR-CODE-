@@ -81,3 +81,12 @@ AI-generated work must be reviewed by the human project owners. Do not make prod
 - The frontend remains a synthetic prototype. No backend, database, real authentication/authorization, ordering, payments, POS, delivery dispatch, persistence or deployment was added. Role paths are presentation only.
 - Manual assistive-technology review and the font-asset licensing decision remain open. Phase 2 remains blocked until both partners review the actual demo, blocking findings are resolved and written Phase 1 completion approval is recorded.
 - Use only the single existing working branch for further Phase 1 corrections. Do not create additional task branches or change repository settings/visibility. Do not merge until the project owners' authorization and green recovery evidence are confirmed.
+
+
+## Superseding owner decisions — 2026-12-04
+
+- Both project owners explicitly confirmed satisfaction with the delivered Phase 1 work and approved Phase 1 completion on 2026-12-04. See `docs/phase-1/P1-10-PARTNER-REVIEW-RECORD-2026-12-04.md`.
+- Phase 1 is approved and complete. Phase 2 planning may proceed under its separate scope and approval gate; this does not authorize Phase 2 implementation.
+- Official ROHI-owned software typography matches the website: Manrope for primary UI and JetBrains Mono for technical/data text. The restaurant frontend loads the same Google Fonts families and weights. Client-branded software may use the client's approved typeface.
+- Manual assistive-technology and non-Chromium browser testing remain follow-up quality items; do not claim completion.
+- Main commit `5f27a83a316cb6aba88114aeee35d3165f38c367` merged PR #3. Post-merge CI run `47401807901` passed all jobs.

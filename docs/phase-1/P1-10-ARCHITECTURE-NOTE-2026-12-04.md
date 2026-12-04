@@ -122,3 +122,8 @@ code. None of this exists yet; the current application surface is the single roo
 - `AGENTS.md` and `docs/ai/PROJECT-CONTEXT-PACK.md`
 - P1-02 (structure/conventions), P1-07 (routes/fixtures), P1-08 (UI states) specifications
 - P1-10 quality reference, demo script and review checklist (same date)
+
+
+## Typography alignment update — 2026-12-04
+
+The project owners confirmed that the restaurant platform must use the same official ROHI website typography. The website repository `contactrohisystem-rgb/ROHI-SYSTEM` loads Manrope (400, 500, 600, 700, 800) and JetBrains Mono (400, 500, 600) through Google Fonts. The restaurant frontend now uses that same stylesheet: Manrope for primary interface typography and JetBrains Mono for technical/data text. System fallback fonts remain available if the remote font service cannot be reached. Client-branded software may use the client's approved typeface.

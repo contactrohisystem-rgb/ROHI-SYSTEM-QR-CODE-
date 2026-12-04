@@ -96,8 +96,7 @@ paid services, and no `continue-on-error` on any gate.
 - `docs/phase-1/P1-10-DEMO-SCRIPT-2026-12-04.md` — demo walkthrough for the completed frontend foundation (business operations remain out of scope)
 - `docs/phase-1/P1-10-REVIEW-CHECKLIST-2026-12-04.md` — partner review checklist
 - `docs/phase-1/P1-10-DEFECT-LOG-2026-12-04.md` — defect log
-- `docs/phase-1/P1-10-PARTNER-REVIEW-RECORD-2026-12-04.md` — partner review record
-  (pending; Phase 1 completion requires both partners' written approval)
+- `docs/phase-1/P1-10-PARTNER-REVIEW-RECORD-2026-12-04.md` — joint owner acceptance record (both partners approved Phase 1 on 2026-12-04)
 
 ## Current frontend foundation
 
@@ -115,8 +114,8 @@ paid services, and no `continue-on-error` on any gate.
 - The customer route is a shell preview only; it does not display a live menu, basket or submit an order.
 - Playwright automates Chromium at 360×800, 390×844, 768×1024 and 1366×768. Other browsers and assistive-technology review remain manual.
 - No axe dependency was added because no accessibility package was approved for installation. Semantic markup and component tests are included, but manual assistive-technology review remains necessary.
-- Manrope / JetBrains Mono web fonts are not bundled pending the font-asset licensing decision (P1-01 section C rule 5); a system font stack is used meanwhile.
-- The controlled CI failure/recovery probe is complete; actual partner review and written Phase 1 sign-off remain open.
+- Typography matches the official ROHI website: Manrope for primary UI and JetBrains Mono for technical/data text, loaded from the same Google Fonts stylesheet; system fallbacks preserve readability if the service is unavailable.
+- The controlled CI failure/recovery probe is complete; both project owners approved Phase 1 on 2026-12-04. Post-merge main CI run 47401807901 is green.
 
 ## Documentation
 
@@ -128,3 +127,12 @@ paid services, and no `continue-on-error` on any gate.
   (2026-12-04): architecture note, design-system reference, quality reference, demo
   script, review checklist, defect log and partner review record
 - `docs/phase-0/` — Phase 0 closure records and the Phase 0/1 gate reconciliation
+
+
+## Official ROHI typography
+
+This application follows the typography used by the official ROHI SYSTEM website (`contactrohisystem-rgb/ROHI-SYSTEM`): **Manrope** for the primary interface, headings and body copy, and **JetBrains Mono** for technical and data-oriented text. It loads the same Google Fonts families and weights as the website. The CSS retains local system fallbacks for resilience. Client-branded software may use the client's approved typography.
+
+## Phase 1 acceptance
+
+Both project owners confirmed satisfaction with the delivered Phase 1 work and approved completion on 2026-12-04. See `docs/phase-1/P1-10-PARTNER-REVIEW-RECORD-2026-12-04.md`. Manual assistive-technology and non-Chromium browser testing remain follow-up quality items, not claims of completed testing.

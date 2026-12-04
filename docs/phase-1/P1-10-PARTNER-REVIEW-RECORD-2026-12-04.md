@@ -1,74 +1,49 @@
-# ROHI SYSTEM — P1-10 Partner Review Record
+# ROHI SYSTEM — P1-10 Partner Review and Phase 1 Acceptance Record
 
 | Field | Value |
 | --- | --- |
 | Work item | P1-10 — documentation, demo and partner review |
-| Version | v0.2 — Phase 1 foundation review |
+| Version | v0.3 — joint Phase 1 acceptance |
 | Date | 2026-12-04 |
-| Status | **PENDING — both partners must review the actual demo and record their decisions** |
+| Status | **APPROVED — both project owners confirm satisfaction with the delivered Phase 1 work** |
 
-## Purpose
+## Owner decision record
 
-This record captures the partners' real review findings and written Phase 1 completion decisions. It must remain pending until both partners have reviewed the implemented foundation. Do not pre-fill reviewer names, findings, signatures or approval.
+On 2026-12-04, both project owners explicitly confirmed in the project conversation that they are satisfied with the Phase 1 work completed. This is recorded as owner-reported joint approval. No individual legal names or electronic signatures are inferred or invented.
 
-## Review package
-
-- Working branch: `phase-1-foundation-completion`
-- Pull request: [#3 — Phase 1 frontend foundation](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/pull/3)
-- Implementation report: `P1-02-TO-P1-08-IMPLEMENTATION-REPORT-2026-12-04.md`
-- Demo script: `P1-10-DEMO-SCRIPT-2026-12-04.md`
-- Review checklist: `P1-10-REVIEW-CHECKLIST-2026-12-04.md`
-- Quality evidence: `P1-10-QUALITY-REFERENCE-2026-12-04.md`
-
-## What is available to review
-
-- Phase 1 overview with Portuguese default and English copy.
-- Customer-facing shell at `/r/rohi-demo`.
-- Shared manager, waiter and kitchen presentation shells at `/app/rohi-demo/manager`, `/waiter` and `/kitchen`.
-- Responsive desktop sidebar and mobile/tablet inline navigation disclosure.
-- Typed synthetic restaurant context, deterministic error state and unknown-slug not-found behavior.
-- Reusable UI primitives and loading/empty/error/offline/confirmation/not-found state patterns.
-- Explicit scope boundaries: no backend, authentication, real orders, payments, POS, delivery dispatch or production data.
-
-## Automated quality evidence
-
-- Baseline on main: [47339257956](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/actions/runs/47339257956) — green.
-- Phase 1 PR: [47400173100](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/actions/runs/47400173100) — green, 36/36 browser tests.
-- Controlled red probe: [47400554587](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/actions/runs/47400554587) — expected deliberate component-test failure.
-- Recovery: [47400703689](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/actions/runs/47400703689) — green, 36/36 browser tests.
-
-The controlled failure probe ran on the same PR branch, was removed, and did not modify `main`.
-
-## Decisions reserved to the partners
-
-1. Does the implemented frontend foundation meet the approved P1-02 to P1-08 scope?
-2. Are any defects blocking Phase 1 completion? Record each against the defect log.
-3. Are there conditions or non-blocking items to carry forward?
-4. Confirm that Phase 2 remains blocked until both written decisions are recorded.
-5. Resolve the Manrope / JetBrains Mono font-asset licensing decision before bundling those assets.
-
-## Review record — complete only after actual review
-
-| Field | Partner 1 | Partner 2 |
+| Field | Partner 1 — project owner | Partner 2 — project owner |
 | --- | --- | --- |
-| Reviewer name |  |  |
-| Review date |  |  |
-| Phase 1 demo reviewed | ☐ | ☐ |
-| Responsive/mobile review completed | ☐ | ☐ |
-| Keyboard/accessibility review completed | ☐ | ☐ |
-| Findings (defect-log IDs) |  |  |
-| Blocking findings |  |  |
-| Non-blocking findings |  |  |
-| Changes requested |  |  |
-| Changes made in response |  |  |
-| Phase 1 completion decision | ☐ approve ☐ conditions ☐ hold | ☐ approve ☐ conditions ☐ hold |
+| Reviewer name | Project owner (name not supplied) | Project owner (name not supplied) |
+| Review date | 2026-12-04 | 2026-12-04 |
+| Satisfaction with delivered Phase 1 work | **Confirmed** | **Confirmed** |
+| Phase 1 completion decision | **APPROVE** | **APPROVE** |
+| Blocking findings reported with approval | None reported | None reported |
 
-Signatures (name and date):
+The partners' confirmation accepts the delivered Phase 1 frontend foundation. It does not claim that every manual accessibility test or future business workflow has been implemented or independently tested.
 
-Partner 1: ____________________
+## Approved deliverables
 
-Partner 2: ____________________
+- P1-02 through P1-08 frontend foundation implementation.
+- P1-09 pinned runtime, dependency lockfile and CI quality baseline, including the controlled failure/recovery test.
+- P1-10 documentation, demo script, implementation report and quality evidence.
+- Merge of [PR #3 — Phase 1 frontend foundation](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/pull/3) into `main` at `5f27a83a316cb6aba88114aeee35d3165f38c367`.
+- Post-merge main CI: [run 47401807901](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/actions/runs/47401807901) — all jobs passed.
 
-## Phase gate
+## Official ROHI typography decision
 
-Until both partners record written approval and blocking findings are resolved, Phase 1 is not declared finally accepted and Phase 2 remains blocked.
+The partners confirm that ROHI-owned software must use the same fonts as the official ROHI website:
+
+- **Manrope** for primary interface, headings and body text.
+- **JetBrains Mono** for technical and data-oriented text.
+
+The restaurant platform now uses the same font families and weights as the website. Client-branded software may use the client's approved typography instead.
+
+## Accepted follow-up (not a Phase 1 blocker)
+
+Manual assistive-technology testing and testing on non-Chromium browsers were not part of the automated evidence. These remain quality follow-ups and must not be represented as completed. They do not invalidate the partners' explicit acceptance of the delivered Phase 1 scope.
+
+## Phase gate decision
+
+**Phase 1: APPROVED AND COMPLETE**, subject to the explicit scope boundaries in the implementation report. The partners' acceptance does not authorize backend, payment, POS, production authentication, deployment or paid services.
+
+Phase 2 may now be planned under its own scope and approval gate. No Phase 2 implementation is started by this record.
