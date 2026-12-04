@@ -89,3 +89,42 @@ lockfile and the CI workflow are committed and the CI evidence chain (green — 
 red probe — green) is recorded. The byte-exact files to commit and the exact owner steps
 are in the P1-09 implementation report (section 6), superseding copy at
 `docs/phase-1/P1-09-IMPLEMENTATION-REPORT-2026-12-04.md` and pull request #2.
+
+## Final correction addendum — 2026-12-04 (second correction pass)
+
+Appended by the final correction pass. Everything above is preserved unchanged as
+history. This addendum records the final-pass results; the full 11-item record is in
+`docs/phase-1/P1-09-FINAL-COMPLETION-REPORT-2026-12-04.md`.
+
+### Final-pass verification (2026-12-04)
+
+- **Fresh audit of `main` @ `34a4837`:** `pnpm-lock.yaml` and `.github/` confirmed
+  absent through both the REST API and an independent `git clone`. Nine
+  governance/specification files were cross-verified byte-exact by git blob SHA through
+  both channels (AGENTS.md `468cf6e6…`, README.md `3a8116f8…`, `.nvmrc` `dfc0d2a8…`,
+  `package.json` `f46293f0…`, PROJECT-CONTEXT-PACK `eb257d23…`, this status document,
+  the implementation report `39a4d3d2…`, the P1-09 specification and the P1-08
+  specification + approval record). P1-08 planning approval is preserved; planning
+  approval does not authorize implementation.
+- **Local baseline re-executed from a clean checkout** (fresh `git clone` of `main` +
+  the verified lockfile staged exactly as an owner commit would deliver it; Node.js
+  v26.14.0, pnpm 12.26.0): `pnpm install --frozen-lockfile`, `pnpm lint`,
+  `pnpm format:check`, `pnpm typecheck`, `pnpm test` (3/3), `pnpm build`, `pnpm check`
+  and `pnpm test:e2e` (4/4 browser smoke tests, 2 specs × 2 P0 viewports) — all exit 0.
+  One environment-only event is recorded honestly: the first `test:e2e` attempt exited 1
+  because the recycled sandbox lacked the Chromium build matching @playwright/test
+  1.65.2; after the documented `pnpm exec playwright install chromium` step the suite
+  passed. These are local results; no CI exists and no CI result is claimed.
+- **Repository visibility decision recorded (owner decision, 2026-12-04):** the
+  repository **remains public**. The agent made no visibility or settings change. This
+  resolves open item 8.1 of the implementation report.
+
+### Final classification (unchanged)
+
+**PARTIALLY COMPLETE.** B1 (missing Workflows write permission — `403` re-tested in this
+correction session) and B2 (the 169,978-byte lockfile exceeds the integration's
+single-call payload capacity; evidence: the recorded truncation incident, not
+re-attempted per the owners' instruction) both persist; no workflow is committed and no
+GitHub Actions run has occurred. Joint partner sign-off is requested on the
+implementation report (sections 1–10) and the final completion report before P1-09 is
+recorded complete. P1-10 is not started and requires separate partner approval.
