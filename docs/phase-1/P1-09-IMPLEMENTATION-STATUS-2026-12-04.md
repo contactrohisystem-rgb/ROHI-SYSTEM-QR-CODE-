@@ -32,6 +32,7 @@ This repository currently contains planning/specification documentation but no c
 - Do not claim tests passed unless they were executed in the repository environment and their output was reviewed.
 
 ## Required implementation handoff
+
 The implementation agent must:
 
 1. Confirm the authorized repository and current branch/working tree.
