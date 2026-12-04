@@ -62,7 +62,7 @@ export default async function HomePage({
                 <span className="preview-icon">01</span>
                 <h3>{t.customer}</h3>
                 <p>{t.customerDescription}</p>
-                <Link className="text-link" href={`/r/rohi-demo?lang=${locale}`}>
+                <Link className="text-link" href={`/r/rohi-demo?lang=${locale}`} aria-label={`${t.openPreview}: ${t.customer}`}>
                   {t.openPreview} <span aria-hidden="true">↗</span>
                 </Link>
               </Card>
@@ -70,7 +70,7 @@ export default async function HomePage({
                 <span className="preview-icon">02</span>
                 <h3>{t.manager}</h3>
                 <p>{t.prototypeNote}</p>
-                <Link className="text-link" href={`/app/rohi-demo/manager?lang=${locale}`}>
+                <Link className="text-link" href={`/app/rohi-demo/manager?lang=${locale}`} aria-label={`${t.openPreview}: ${t.manager}`}>
                   {t.openPreview} <span aria-hidden="true">↗</span>
                 </Link>
               </Card>
@@ -78,7 +78,7 @@ export default async function HomePage({
                 <span className="preview-icon">03</span>
                 <h3>{t.waiter}</h3>
                 <p>{t.prototypeNote}</p>
-                <Link className="text-link" href={`/app/rohi-demo/waiter?lang=${locale}`}>
+                <Link className="text-link" href={`/app/rohi-demo/waiter?lang=${locale}`} aria-label={`${t.openPreview}: ${t.waiter}`}>
                   {t.openPreview} <span aria-hidden="true">↗</span>
                 </Link>
               </Card>
@@ -86,7 +86,7 @@ export default async function HomePage({
                 <span className="preview-icon">04</span>
                 <h3>{t.kitchen}</h3>
                 <p>{t.prototypeNote}</p>
-                <Link className="text-link" href={`/app/rohi-demo/kitchen?lang=${locale}`}>
+                <Link className="text-link" href={`/app/rohi-demo/kitchen?lang=${locale}`} aria-label={`${t.openPreview}: ${t.kitchen}`}>
                   {t.openPreview} <span aria-hidden="true">↗</span>
                 </Link>
               </Card>

@@ -53,7 +53,7 @@ export function StaffShell({
       </a>
       <header className="topbar">
         <Link className="brand-lockup" href="/">
-          <span className="brand-mark">R</span>
+          <span className="brand-mark" aria-hidden="true">R</span>
           <span>
             ROHI <strong>SYSTEM</strong>
           </span>

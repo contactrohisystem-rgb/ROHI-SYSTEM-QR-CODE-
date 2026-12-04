@@ -22,7 +22,7 @@ export function CustomerShell({
       <header className="customer-header">
         <PageContainer className="customer-header__inner">
           <Link className="brand-lockup" href="/">
-            <span className="brand-mark">R</span>
+            <span className="brand-mark" aria-hidden="true">R</span>
             <span>
               ROHI <strong>SYSTEM</strong>
             </span>
