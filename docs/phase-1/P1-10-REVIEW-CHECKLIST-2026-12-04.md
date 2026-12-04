@@ -5,7 +5,7 @@
 | Work item | P1-10 |
 | Version | v0.2 — foundation implementation review |
 | Date | 2026-12-04 |
-| Status | Prepared; execute with both partners after CI evidence is available |
+| Status | Ready for partner review; CI evidence is recorded; partner decisions remain pending |
 
 Mark each item Pass / Fail / Not yet applicable and record findings in the defect log. Do not pre-mark an item as passed without observing it.
 
@@ -58,7 +58,7 @@ Mark each item Pass / Fail / Not yet applicable and record findings in the defec
 - [ ] Production build passes.
 - [ ] Playwright smoke suite passes.
 - [ ] CI run URL and commit SHA recorded.
-- [ ] Intentional failure probe and recovery evidence recorded, or explicitly deferred with owner decision.
+- [x] Intentional failure probe and recovery evidence recorded (runs 47400554587 and 47400703689).
 
 ## Documentation and partner gate
 
