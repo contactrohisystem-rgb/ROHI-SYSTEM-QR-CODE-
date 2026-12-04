@@ -32,7 +32,6 @@ This repository currently contains planning/specification documentation but no c
 - Do not claim tests passed unless they were executed in the repository environment and their output was reviewed.
 
 ## Required implementation handoff
-
 The implementation agent must:
 
 1. Confirm the authorized repository and current branch/working tree.
@@ -128,3 +127,27 @@ re-attempted per the owners' instruction) both persist; no workflow is committed
 GitHub Actions run has occurred. Joint partner sign-off is requested on the
 implementation report (sections 1–10) and the final completion report before P1-09 is
 recorded complete. P1-10 is not started and requires separate partner approval.
+
+## Owner-commit and first-CI addendum — 2026-12-04 (P1-10 preparation session)
+
+Everything above is preserved unchanged as history. This addendum records the events
+after the final correction pass.
+
+- The project owner manually committed the verified `pnpm-lock.yaml` (169,978 bytes) and
+  `.github/workflows/ci.yml` in commit `f56bd25` ("ci(p1-09): add verified lockfile and CI
+  workflow"). B1 (Workflows write) and B2 (lockfile single-call transfer) are thereby
+  resolved by owner action, not by the integration.
+- The first GitHub Actions run (run `47339257956`, commit `f56bd25`, branch `main`)
+  completed successfully with every check green (job "Quality baseline (Node 26.14.0,
+  pnpm 12.26.0)"). One informational runner warning was recorded ("Node.js 20 is
+  deprecated, actions targeting Node.js 20 being forced to run on Node.js 24" — a
+  GitHub-hosted-runner notice, not a project failure; defect-log item D-001).
+- The green element of the green/red/green evidence chain is satisfied. Still pending:
+  the red-light probe (owner decision; procedure in
+  `docs/phase-1/P1-10-QUALITY-REFERENCE-2026-12-04.md`; never on `main`) and joint
+  partner sign-off of the P1-09 reports.
+- P1-10 preparation (documentation set) was executed in the same session; every
+  documented command was re-verified from a clean checkout at `f56bd25` (all exit 0;
+  recorded in the quality reference).
+- No claim beyond the recorded runs is made; PR #2 remains open pending owner disposition
+  (recommendation recorded: close without merging).
