@@ -7,9 +7,7 @@ restaurants in Mozambique. This repository holds the restaurant-platform fronten
 database, no authentication, no payments and no POS integration. See `AGENTS.md` and the
 Phase 1 specifications under `docs/phase-1/` for scope and governance.
 
-This README documents the quality and reproducibility baseline introduced by work item
-P1-09 (`docs/phase-1/P1-09-QUALITY-TOOLING-AND-CI-BASELINE-v0.1.md`) and is maintained by
-work item P1-10 (`docs/phase-1/P1-10-DOCUMENTATION-DEMO-AND-REVIEW-v0.1.md`).
+This README documents the Phase 1 frontend foundation and the quality/reproducibility baseline introduced by P1-09. The implementation status and evidence are tracked in `docs/phase-1/P1-02-TO-P1-08-IMPLEMENTATION-REPORT-2026-12-04.md`.
 
 ## Prerequisites
 
@@ -102,18 +100,24 @@ paid services, and no `continue-on-error` on any gate.
 - `docs/phase-1/P1-10-PARTNER-REVIEW-RECORD-2026-12-04.md` — partner review record
   (pending; Phase 1 completion requires both partners' written approval)
 
+## Current frontend foundation
+
+- `/` — Phase 1 overview and links to the four prototype surfaces.
+- `/r/rohi-demo` — customer-facing shell with synthetic restaurant context.
+- `/app/rohi-demo/manager`, `/waiter`, `/kitchen` — shared staff shell with role-specific navigation placeholders.
+- Restaurant context is resolved through `src/mocks/services/`; the route slug is a demo identifier, never an authorization boundary.
+- Loading/empty/error/offline/confirmation/not-found patterns are reusable presentation components. The home page demonstrates selected states.
+- Tier 1 primitives include buttons, labelled text/select/checkbox fields, cards, status badges and inline alerts.
+
 ## Known limitations
 
-- The application surface is currently a single root page (`src/app/page.tsx`); role
-  layouts, customer/staff route families and the mock-service boundary are later Phase 1
-  work items (P1-05 to P1-08 implementation).
-- The intentional-failure CI probe (red-light run) has not been executed; see the quality
-  reference for the documented procedure and its pending-owner-decision status.
-- Playwright automates Chromium only; the wider P1-01 device matrix is not automated yet.
-- Automated accessibility checks (axe) and full localisation coverage are scheduled with
-  the component and shell work items that introduce real components.
-- Manrope / JetBrains Mono web fonts are not bundled pending the font-asset licensing
-  decision (P1-01 section C rule 5); a system font stack is used meanwhile.
+- All content is synthetic. No backend, database, API, authentication, authorization, persistence, real-time connection, ordering, menu management, payments, POS, delivery dispatch or production tenant isolation exists.
+- Staff navigation entries are deliberately disabled placeholders; the role segment selects presentation only and grants no access rights.
+- The customer route is a shell preview only; it does not display a live menu, basket or submit an order.
+- Playwright automates Chromium at 360×800 and 1366×768 only; the wider P1-01 device/browser matrix still needs manual review.
+- No axe dependency was added because no accessibility package was approved for installation. Semantic markup and component tests are included, but manual assistive-technology review remains necessary.
+- Manrope / JetBrains Mono web fonts are not bundled pending the font-asset licensing decision (P1-01 section C rule 5); a system font stack is used meanwhile.
+- The intentional CI failure probe and actual partner review remain open until their evidence is recorded.
 
 ## Documentation
 
