@@ -12,7 +12,11 @@ import { mockRestaurantContextService } from "@/mocks/services/restaurant-contex
 const validRoles: StaffRole[] = ["manager", "waiter", "kitchen"];
 const roleDetails: Record<
   StaffRole,
-  { eyebrow: string; intro: string; cards: (keyof ReturnType<typeof getMessages>)[] }
+  {
+    eyebrow: keyof ReturnType<typeof getMessages>;
+    intro: keyof ReturnType<typeof getMessages>;
+    cards: (keyof ReturnType<typeof getMessages>)[];
+  }
 > = {
   manager: {
     eyebrow: "overview",

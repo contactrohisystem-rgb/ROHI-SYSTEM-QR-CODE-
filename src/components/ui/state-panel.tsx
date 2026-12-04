@@ -14,7 +14,7 @@ export function StatePanel({
   return (
     <section
       className={`state-panel state-panel--${kind}`}
-      aria-live={role ? "polite" : undefined}
+      aria-live={kind === "loading" ? "polite" : undefined}
       role={role}
     >
       <span className="state-panel__kind">{kind.replace("-", " ")}</span>
