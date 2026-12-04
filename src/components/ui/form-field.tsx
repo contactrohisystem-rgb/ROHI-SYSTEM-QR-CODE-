@@ -23,3 +23,19 @@ type CheckboxFieldProps = { label: string; name: string; defaultChecked?: boolea
 export function CheckboxField({ label, name, defaultChecked, disabled }: CheckboxFieldProps) {
   return <label className="checkbox-field"><input type="checkbox" name={name} defaultChecked={defaultChecked} disabled={disabled} /> <span>{label}</span></label>;
 }
+
+type TextAreaFieldProps = BaseProps & { name: string; rows?: number; defaultValue?: string; disabled?: boolean };
+export function TextAreaField({ label, hint, error, required, id, name, rows = 4, defaultValue, disabled }: TextAreaFieldProps) {
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
+  const hintId = hint ? `${fieldId}-hint` : undefined;
+  const errorId = error ? `${fieldId}-error` : undefined;
+  return (
+    <div className="form-field">
+      <label htmlFor={fieldId}>{label}{required ? " *" : ""}</label>
+      <textarea id={fieldId} name={name} rows={rows} defaultValue={defaultValue} required={required} disabled={disabled} aria-invalid={error ? true : undefined} aria-describedby={[hintId, errorId].filter(Boolean).join(" ") || undefined} />
+      {hint ? <span className="form-field__hint" id={hintId}>{hint}</span> : null}
+      {error ? <span className="form-field__error" id={errorId}>{error}</span> : null}
+    </div>
+  );
+}

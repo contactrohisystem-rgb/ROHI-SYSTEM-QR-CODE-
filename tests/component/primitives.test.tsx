@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Button } from "../../src/components/ui/button";
-import { CheckboxField, SelectField, TextField } from "../../src/components/ui/form-field";
+import { CheckboxField, SelectField, TextAreaField, TextField } from "../../src/components/ui/form-field";
 import { InlineAlert } from "../../src/components/ui/inline-alert";
 
 describe("accessible UI primitives", () => {
@@ -23,6 +23,11 @@ describe("accessible UI primitives", () => {
     render(<><SelectField label="Idioma" name="locale" options={[{ value: "pt", label: "Português" }]} /><CheckboxField label="Aceito" name="accepted" /></>);
     expect(screen.getByRole("combobox", { name: "Idioma" })).toBeInTheDocument();
     expect(screen.getByRole("checkbox", { name: "Aceito" })).toBeInTheDocument();
+  });
+
+  it("renders a labelled textarea", () => {
+    render(<TextAreaField label="Observações" name="notes" rows={3} />);
+    expect(screen.getByRole("textbox", { name: "Observações" })).toBeInTheDocument();
   });
 
   it("announces errors with an alert role", () => {

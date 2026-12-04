@@ -70,7 +70,7 @@ export function StaffShell({
           <details className="mobile-navigation">
             <summary>{t.navigation}</summary>
             <nav aria-label={t.navigation}>
-              {items.map((item) => <span className={item.label === "overview" ? "nav-item nav-item--current" : "nav-item nav-item--disabled"} aria-disabled={item.label === "overview" ? undefined : "true"} key={item.label}>{t[item.label]}</span>)}
+              {items.map((item) => <span className={item.label === "overview" ? "nav-item nav-item--current" : "nav-item nav-item--disabled"} aria-current={item.label === "overview" ? "page" : undefined} aria-disabled={item.label === "overview" ? undefined : "true"} key={item.label}>{t[item.label]}</span>)}
             </nav>
           </details>
           <main id="main-content" tabIndex={-1}>{children}</main>
