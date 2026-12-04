@@ -1,5 +1,10 @@
 # P1-09 Implementation Status — 2026-12-04
 
+> **SUPERSEDED (2026-12-04, correction session):** the original record below describes
+> the repository **before implementation began** and is preserved unchanged for the audit
+> trail. Read the "Superseding status record" at the end of this file for the verified
+> current state. Current classification: **PARTIALLY COMPLETE**.
+
 **Approval:** Approved and implementation-authorized by owner-reported joint partner decision.  
 **Implementation status:** NOT STARTED / NOT VERIFIED.  
 **Next item:** P1-10 documentation, demo and review, after P1-09 implementation evidence exists.
@@ -42,3 +47,45 @@ The implementation agent must:
 ## Scope boundaries
 
 No backend, database, API, authentication, production authorization, real payments, POS, deployment, paid service, secret, production data, Phase 2 module or repository visibility/settings change.
+
+---
+
+## Superseding status record — 2026-12-04 (correction session)
+
+The original record above is preserved unchanged as the inspection performed **before**
+implementation began (its "NOT STARTED" status was true at that moment and remains
+valid as history). It is superseded by the record below.
+
+### Verified repository state (inspected 2026-12-04, `main` @ `3350dab`)
+
+| Item | Status | Evidence |
+| --- | --- | --- |
+| Quality tooling baseline — 19 files, 470 additions (configs, app seed, tests, README) | **Committed** | commit `ae34ef7` on `main` |
+| Truncated lockfile fragment incident | Resolved | fragment added in `ee08712`, removed in `3350dab` |
+| `pnpm-lock.yaml` | **Not committed — blocked** | absent from `main`; generated and verified file held for owner commit (see the implementation report, section 6) |
+| `.github/workflows/ci.yml` | **Not committed — blocked** | `.github/` absent from `main` |
+| CI runs / CI evidence chain | **Not available** | no workflow exists on `main`; no CI result may be claimed |
+| P1-08 standalone specification | Present | `P1-08-REUSABLE-UI-STATES-AND-FEEDBACK-PATTERNS-v0.1.md` + partner approval record, both in `docs/phase-1/` |
+
+### P1-09 classification
+
+- **Completed:** the tooling baseline is committed and fully verified locally — lint,
+  format:check, typecheck, component tests 3/3, production build, Playwright browser
+  smoke tests 4/4 at the two P0 viewports, clean-checkout frozen-lockfile install —
+  recorded in the P1-09 implementation report.
+- **Blocked (owner action required):** committing `pnpm-lock.yaml` (169,978 bytes
+  exceeds the integration's single-API-call payload capacity) and committing any
+  `.github/workflows/*` file — including the one-shot lockfile generator workflow that
+  would otherwise commit the lockfile. Re-tested on 2026-12-04: a
+  `.github/workflows/*` write returns `403 Resource not accessible by integration`
+  (git-trees API). Non-workflow writes to this repository — this documentation commit
+  included — succeed through the same integration, which isolates the cause to the
+  missing **Workflows write permission** for the connected GitHub integration.
+- **Not verified:** any CI execution, including the deliberate CI failure probe — no
+  CI workflow exists on `main`.
+
+**Overall status: PARTIALLY COMPLETE.** P1-09 must not be recorded complete until the
+lockfile and the CI workflow are committed and the CI evidence chain (green — deliberate
+red probe — green) is recorded. The byte-exact files to commit and the exact owner steps
+are in the P1-09 implementation report (section 6), superseding copy at
+`docs/phase-1/P1-09-IMPLEMENTATION-REPORT-2026-12-04.md` and pull request #2.
