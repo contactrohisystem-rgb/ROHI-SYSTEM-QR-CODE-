@@ -10,9 +10,11 @@ export const messages = {
     title: "ROHI SYSTEM",
     subtitle: "Uma plataforma digital, mais simples de operar.",
     intro: "Uma base partilhada para a experiência do cliente e as equipas do restaurante.",
-    noBackend: "Esta demonstração usa apenas dados sintéticos. Não existe backend, autenticação, processamento de pagamentos ou integração POS nesta fase.",
+    noBackend:
+      "Esta demonstração usa apenas dados sintéticos. Não existe backend, autenticação, processamento de pagamentos ou integração POS nesta fase.",
     customer: "Experiência do cliente",
-    customerDescription: "Estrutura inicial para a futura experiência QR, preparada para diferentes formas de serviço.",
+    customerDescription:
+      "Estrutura inicial para a futura experiência QR, preparada para diferentes formas de serviço.",
     manager: "Gestor",
     waiter: "Empregado de mesa",
     kitchen: "Cozinha",
@@ -46,7 +48,8 @@ export const messages = {
     kitchenGroup: "Cozinha",
     reference: "Referência",
     customerTitle: "Bem-vindo",
-    customerText: "Este é o espaço de demonstração do restaurante. O menu, o carrinho e a submissão de pedidos pertencem a uma fase posterior.",
+    customerText:
+      "Este é o espaço de demonstração do restaurante. O menu, o carrinho e a submissão de pedidos pertencem a uma fase posterior.",
     customerBoundary: "Nenhum pedido foi criado ou enviado.",
     unavailable: "Ainda não disponível",
     emptyTitle: "Sem conteúdo para apresentar",
@@ -54,9 +57,11 @@ export const messages = {
     errorTitle: "Não foi possível carregar esta demonstração",
     errorText: "O serviço de demonstração encontrou um erro. Nenhuma operação foi enviada.",
     offlineTitle: "Ligação indisponível (estado simulado)",
-    offlineText: "Os dados podem estar desactualizados. As acções não são enviadas enquanto este estado estiver activo.",
+    offlineText:
+      "Os dados podem estar desactualizados. As acções não são enviadas enquanto este estado estiver activo.",
     confirmationTitle: "Acção local concluída",
-    confirmationText: "Apenas a interface foi actualizada nesta demonstração; nada foi guardado num servidor.",
+    confirmationText:
+      "Apenas a interface foi actualizada nesta demonstração; nada foi guardado num servidor.",
     notFoundTitle: "Restaurante não encontrado",
     notFoundText: "Não existe contexto de demonstração para este endereço.",
     backHome: "Voltar ao início",
@@ -74,9 +79,11 @@ export const messages = {
     title: "ROHI SYSTEM",
     subtitle: "One digital platform, simpler to operate.",
     intro: "A shared foundation for restaurant guests and teams.",
-    noBackend: "This demonstration uses synthetic data only. There is no backend, authentication, payment processing or POS integration in this phase.",
+    noBackend:
+      "This demonstration uses synthetic data only. There is no backend, authentication, payment processing or POS integration in this phase.",
     customer: "Customer experience",
-    customerDescription: "An initial foundation for the future QR experience, designed for different service modes.",
+    customerDescription:
+      "An initial foundation for the future QR experience, designed for different service modes.",
     manager: "Manager",
     waiter: "Waiter",
     kitchen: "Kitchen",
@@ -86,7 +93,8 @@ export const messages = {
     restaurant: "Restaurant",
     branch: "Branch",
     prototype: "Prototype preview",
-    prototypeNote: "Presentation structure only. Business modules and operations are not implemented yet.",
+    prototypeNote:
+      "Presentation structure only. Business modules and operations are not implemented yet.",
     notLive: "No live data",
     navigation: "Main navigation",
     menu: "Menu",
@@ -110,7 +118,8 @@ export const messages = {
     kitchenGroup: "Kitchen",
     reference: "Reference",
     customerTitle: "Welcome",
-    customerText: "This is the restaurant demonstration space. Menu, basket and order submission belong to a later phase.",
+    customerText:
+      "This is the restaurant demonstration space. Menu, basket and order submission belong to a later phase.",
     customerBoundary: "No order has been created or submitted.",
     unavailable: "Not available yet",
     emptyTitle: "Nothing to show yet",
@@ -120,7 +129,8 @@ export const messages = {
     offlineTitle: "Connection unavailable (simulated state)",
     offlineText: "Information may be out of date. Actions are not sent while this state is active.",
     confirmationTitle: "Local action completed",
-    confirmationText: "Only the interface changed in this demonstration; nothing was saved to a server.",
+    confirmationText:
+      "Only the interface changed in this demonstration; nothing was saved to a server.",
     notFoundTitle: "Restaurant not found",
     notFoundText: "There is no demonstration context for this address.",
     backHome: "Back to home",
