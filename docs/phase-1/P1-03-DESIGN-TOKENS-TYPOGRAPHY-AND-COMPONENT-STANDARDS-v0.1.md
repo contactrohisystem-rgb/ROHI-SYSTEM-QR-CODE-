@@ -170,3 +170,13 @@ P1-03 should be accepted only when both partners agree that:
 P1-03 is a design-system planning proposal only. It does not authorize coding, package installation, scaffolding or changes to the repository's application source. Any implementation must wait for the complete Phase 1 approval and explicit written implementation authorization from both partners, after Phase 0 closure requirements are reconciled.
 
 **Current status: approved planning decision. No implementation is authorized.**
+
+
+## Official ROHI typography decision — 2026-12-04
+
+The project owners confirm that all ROHI-owned software must match the typography used by the official ROHI SYSTEM website (`ROHI-SYSTEM` repository, `src/app/layout.tsx` and `src/app/globals.css`):
+
+- **Manrope** — primary interface, headings and body typography.
+- **JetBrains Mono** — technical, code-like and data-oriented typography.
+
+The restaurant platform now loads the same Google Fonts families and weights as the official website (Manrope 400/500/600/700/800; JetBrains Mono 400/500/600). Do not substitute generic system fonts as the intended brand typography. If the external font service is unavailable, the CSS fallback stack preserves readable rendering. This is an owner-approved brand-consistency decision; client-branded software may use the client's approved typeface instead.

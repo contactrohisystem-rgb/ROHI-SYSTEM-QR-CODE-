@@ -7,7 +7,7 @@
 | Date | 2026-12-04 |
 | Working branch | `phase-1-foundation-completion` |
 | Pull request | [#3 — Phase 1 frontend foundation](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/pull/3) |
-| Status | Technical CI evidence recorded; partner review pending |
+| Status | Technical CI evidence recorded; both project owners approved Phase 1 |
 
 ## CI workflow
 
@@ -56,16 +56,16 @@ A red run is a real failure. The deliberate probe demonstrates that a failing co
 
 - Playwright covers Chromium only; Firefox, WebKit and real-device/browser testing remain manual.
 - Automated axe checks were not added; no accessibility dependency was authorized. Semantic markup, keyboard focus styling and component tests exist, but manual keyboard and assistive-technology review remains outstanding.
-- Manrope and JetBrains Mono are not bundled pending the font-asset licensing decision; the approved system fallback stack is active.
+- Manrope and JetBrains Mono are loaded from the same Google Fonts stylesheet used by the official ROHI website. System fallbacks remain for availability.
 - All application data is synthetic. No backend, database, authentication, authorization, persistence, real order processing, payments, POS, delivery dispatch or production tenant isolation exists.
 - Role routes select presentation only. Disabled navigation entries are not working business modules.
 - The customer route is a shell preview only; it does not display a live menu, basket or submit an order.
 
 ## Remaining acceptance
 
-1. Both partners must review the actual Phase 1 demo and record findings and written Phase 1 completion decisions in the partner review record.
-2. Complete manual keyboard, zoom/reflow and assistive-technology review.
-3. Resolve the font licensing decision before bundling Manrope or JetBrains Mono.
-4. Close the obsolete PR #2 without merging and remove stale task branches after preserving their audit history; keep only the single current working branch during implementation.
+1. Both project owners approved Phase 1 on 2026-12-04; see the completed partner acceptance record.
+2. Manual keyboard, zoom/reflow and assistive-technology review, plus Firefox/WebKit and real-device coverage, remain follow-up quality work.
+3. Typography decision is closed: Manrope and JetBrains Mono match the official ROHI website.
+4. PR #3 is merged to main; post-merge CI run 47401807901 passed.
 
-Phase 2 remains blocked until partner review, blocking findings and written Phase 1 completion approval are recorded.
+Phase 1 is approved and complete. Phase 2 planning may proceed through its own scope and authorization gate.

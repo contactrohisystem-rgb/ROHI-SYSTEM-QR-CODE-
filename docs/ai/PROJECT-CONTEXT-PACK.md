@@ -116,3 +116,12 @@ If GitHub's web interface is blocked, use raw-file URLs on raw.githubusercontent
 ### P1-02 to P1-08 implementation status override
 
 The earlier planning-only statuses in section 7 are historical snapshots and are superseded by the implementation report `docs/phase-1/P1-02-TO-P1-08-IMPLEMENTATION-REPORT-2026-12-04.md`. The frontend foundation is now implemented on PR #3; the automated CI evidence is green/red/green as recorded in the P1-10 quality reference. The partner review record remains pending, and no Phase 2 implementation is authorized.
+
+
+## Superseding owner decisions — 2026-12-04
+
+- Both project owners explicitly confirmed satisfaction with the delivered Phase 1 work and approved Phase 1 completion on 2026-12-04. See `docs/phase-1/P1-10-PARTNER-REVIEW-RECORD-2026-12-04.md`.
+- Phase 1 is approved and complete. Phase 2 planning may proceed under its separate scope and approval gate; this does not authorize Phase 2 implementation.
+- Official ROHI-owned software typography matches the website: Manrope for primary UI and JetBrains Mono for technical/data text. The restaurant frontend loads the same Google Fonts families and weights. Client-branded software may use the client's approved typeface.
+- Manual assistive-technology and non-Chromium browser testing remain follow-up quality items; do not claim completion.
+- Main commit `5f27a83a316cb6aba88114aeee35d3165f38c367` merged PR #3. Post-merge CI run `47401807901` passed all jobs.
