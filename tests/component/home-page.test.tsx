@@ -11,7 +11,7 @@ describe("HomePage", () => {
 
   it("states truthfully that the demonstration uses synthetic data only", async () => {
     render(await HomePage({ searchParams: Promise.resolve({}) }));
-    expect(screen.getByText(/dados sintéticos/i)).toBeInTheDocument();
+    expect(screen.getByText(/^Esta demonstração usa apenas dados sintéticos/i)).toBeInTheDocument();
     expect(screen.getByText(/Não existe backend/i)).toBeInTheDocument();
   });
 

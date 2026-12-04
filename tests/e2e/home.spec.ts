@@ -5,7 +5,7 @@ test.describe("Phase 1 frontend foundation", () => {
     await page.goto("/");
     await expect(page).toHaveTitle(/ROHI SYSTEM/);
     await expect(page.getByRole("heading", { level: 1, name: "ROHI SYSTEM." })).toBeVisible();
-    await expect(page.getByText(/dados sintéticos/i)).toBeVisible();
+    await expect(page.getByText(/Esta demonstração usa apenas dados sintéticos/i)).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.lang)).toBe("pt");
   });
 
@@ -20,7 +20,7 @@ test.describe("Phase 1 frontend foundation", () => {
     await page.goto("/app/rohi-demo/manager");
     await expect(page.getByRole("heading", { level: 1, name: "Gestor" })).toBeVisible();
     await expect(page.getByText("Sem dados em tempo real")).toBeVisible();
-    await expect(page.getByText("Pedidos", { exact: true }).first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Pedidos", level: 2 })).toBeVisible();
   });
 
   test("renders the customer shell without a staff sidebar", async ({ page }) => {
