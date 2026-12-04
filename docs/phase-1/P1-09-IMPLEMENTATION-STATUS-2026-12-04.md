@@ -152,3 +152,15 @@ after the final correction pass.
   recorded in the quality reference).
 - No claim beyond the recorded runs is made; PR #2 remains open pending owner disposition
   (recommendation recorded: close without merging).
+
+
+## Latest superseding addendum — 2026-12-04 (owner-authorized continuation)
+
+The earlier status snapshots in this document are retained as history. They are superseded by the following verified events:
+
+- Owner commit `f56bd25` added the verified `pnpm-lock.yaml` and `.github/workflows/ci.yml` to `main`; baseline CI run `47339257956` passed.
+- P1-02 to P1-08 frontend foundation implementation is on branch `phase-1-foundation-completion`, PR #3. The green implementation run `47400173100` passed all gates and 36/36 browser tests across four viewports.
+- Controlled CI failure probe: run `47400554587`, commit `710a7ed`, expected component-test failure. Temporary test removed in recovery commit `7b639e3`.
+- Recovery CI run `47400703689` passed all gates and 36/36 browser tests. The probe did not touch `main` and did not create a second task branch.
+
+P1-09 is technically complete with real green/red/green CI evidence; partner sign-off remains an owner acceptance item. P1-02 through P1-08 are implemented but still require partner demo/review and written Phase 1 completion approval. Phase 2 remains blocked. No backend, payment, POS, delivery dispatch, production auth, deployment or paid service was added.

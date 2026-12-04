@@ -70,3 +70,14 @@ AI-generated work must be reviewed by the human project owners. Do not make prod
 - Use descriptive branches and commit messages when asked to implement.
 - Do not force-push, delete branches, rewrite history or change repository settings without explicit approval.
 - Do not merge or deploy without explicit approval.
+
+
+## Latest project status — 2026-12-04 (supersedes earlier gate snapshots)
+
+- Phase 0 planning is closed; Phase 1 frontend implementation was jointly authorized by the project owners.
+- P1-09 repository baseline: the exact lockfile and CI workflow were committed by the owner in `f56bd25`; baseline CI run `47339257956` passed. The controlled red probe ran on the single Phase 1 PR branch and failed exactly at the deliberate component-test assertion (run `47400554587`); the temporary test was removed. Recovery run `47400703689` passed every gate and all 36 browser tests. P1-09 technical evidence is complete; partner review/sign-off remains a human acceptance item.
+- P1-02 through P1-08 frontend foundation is implemented on the single working branch `phase-1-foundation-completion`, in [PR #3](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/pull/3). The green implementation run `47400173100` and recovery run `47400703689` cover frozen install, lint, formatting, typecheck, component tests, production build and 36/36 Chromium browser tests across 360×800, 390×844, 768×1024 and 1366×768.
+- P1-10 documentation, demo script, quality reference and review checklist have been updated to match the implementation. The partner review record remains pending; do not fabricate reviewer names, findings, signatures or approval.
+- The frontend remains a synthetic prototype. No backend, database, real authentication/authorization, ordering, payments, POS, delivery dispatch, persistence or deployment was added. Role paths are presentation only.
+- Manual assistive-technology review and the font-asset licensing decision remain open. Phase 2 remains blocked until both partners review the actual demo, blocking findings are resolved and written Phase 1 completion approval is recorded.
+- Use only the single existing working branch for further Phase 1 corrections. Do not create additional task branches or change repository settings/visibility. Do not merge until the project owners' authorization and green recovery evidence are confirmed.

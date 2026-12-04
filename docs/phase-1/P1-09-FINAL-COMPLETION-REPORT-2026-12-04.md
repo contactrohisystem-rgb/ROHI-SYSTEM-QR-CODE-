@@ -299,3 +299,17 @@ the lockfile is not committed, and joint partner sign-off remains pending. No P1
 Phase 2, backend, payments, POS or deployment work was started in this pass; repository
 visibility and settings were untouched (the repository remains public per the owners'
 decision).
+
+
+## 13. Superseding repository and CI completion addendum — 2026-12-04
+
+This addendum supersedes the historical blocker and classification statements above; all earlier sections remain preserved as an audit trail of the repository state at the time they were written.
+
+- The project owner committed the verified `pnpm-lock.yaml` and `.github/workflows/ci.yml` on `main` in `f56bd25`. The first baseline GitHub Actions run `47339257956` passed.
+- The Phase 1 frontend implementation is under PR #3 on the single working branch `phase-1-foundation-completion`. The implementation CI run `47400173100` passed all quality gates and 36/36 Playwright tests across four viewports.
+- The controlled red probe was run on that same PR branch in commit `710a7ed`; run `47400554587` failed exactly at the deliberate component-test assertion, as intended. The temporary test file was removed in recovery commit `7b639e3`.
+- Recovery CI run `47400703689` passed frozen install, lint, format, typecheck, component tests, Chromium install, production build and all 36/36 browser tests. `main` was not changed by the probe and no additional task branch was created.
+- P1-09 is technically complete at the repository/CI evidence level. Its owner review/sign-off remains a human acceptance record; this addendum does not invent partner signatures.
+- The old B1/B2 blockers, absent-workflow statements and "no CI exists" conclusions above are historical and no longer current. Current evidence is in `P1-10-QUALITY-REFERENCE-2026-12-04.md`.
+
+The remaining Phase 1 gate is actual partner review of the implemented frontend, resolution of any blocking findings, written approval from both partners and final merge of PR #3 under the owners' explicit authorization. Phase 2 remains blocked until the review/sign-off gate is satisfied.

@@ -100,3 +100,19 @@ Never invent approvals, signatures, test results, file contents or feature compl
 Start with AGENTS.md; docs/phase-0/PHASE-0-CLOSURE-PACKAGE.md; docs/phase-1/PHASE-1-SCOPE-DRAFT-v0.1.md; P1-01 through P1-10 specifications in docs/phase-1/ (including P1-08 reusable UI states and P1-09 quality tooling); the P1-09 implementation report at docs/phase-1/P1-09-IMPLEMENTATION-REPORT-2026-12-04.md; the P1-10 documentation set under docs/phase-1/ (2026-12-04: P1-10-ARCHITECTURE-NOTE, P1-10-DESIGN-SYSTEM-REFERENCE, P1-10-QUALITY-REFERENCE, P1-10-DEMO-SCRIPT, P1-10-REVIEW-CHECKLIST, P1-10-DEFECT-LOG, P1-10-PARTNER-REVIEW-RECORD); and docs/architecture/SUBSCRIPTION-ENTITLEMENTS-AND-SECURITY-ARCHITECTURE-v0.1.md.
 
 If GitHub's web interface is blocked, use raw-file URLs on raw.githubusercontent.com or ask the project owner to upload this context pack and relevant specifications directly into the AI conversation. Do not infer missing repository content from a failed fetch.
+
+
+## Latest project status — 2026-12-04 (supersedes earlier gate snapshots)
+
+- Phase 0 planning is closed; Phase 1 frontend implementation was jointly authorized by the project owners.
+- P1-09 repository baseline: the exact lockfile and CI workflow were committed by the owner in `f56bd25`; baseline CI run `47339257956` passed. The controlled red probe ran on the single Phase 1 PR branch and failed exactly at the deliberate component-test assertion (run `47400554587`); the temporary test was removed. Recovery run `47400703689` passed every gate and all 36 browser tests. P1-09 technical evidence is complete; partner review/sign-off remains a human acceptance item.
+- P1-02 through P1-08 frontend foundation is implemented on the single working branch `phase-1-foundation-completion`, in [PR #3](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/pull/3). The green implementation run `47400173100` and recovery run `47400703689` cover frozen install, lint, formatting, typecheck, component tests, production build and 36/36 Chromium browser tests across 360×800, 390×844, 768×1024 and 1366×768.
+- P1-10 documentation, demo script, quality reference and review checklist have been updated to match the implementation. The partner review record remains pending; do not fabricate reviewer names, findings, signatures or approval.
+- The frontend remains a synthetic prototype. No backend, database, real authentication/authorization, ordering, payments, POS, delivery dispatch, persistence or deployment was added. Role paths are presentation only.
+- Manual assistive-technology review and the font-asset licensing decision remain open. Phase 2 remains blocked until both partners review the actual demo, blocking findings are resolved and written Phase 1 completion approval is recorded.
+- Use only the single existing working branch for further Phase 1 corrections. Do not create additional task branches or change repository settings/visibility. Do not merge until the project owners' authorization and green recovery evidence are confirmed.
+
+
+### P1-02 to P1-08 implementation status override
+
+The earlier planning-only statuses in section 7 are historical snapshots and are superseded by the implementation report `docs/phase-1/P1-02-TO-P1-08-IMPLEMENTATION-REPORT-2026-12-04.md`. The frontend foundation is now implemented on PR #3; the automated CI evidence is green/red/green as recorded in the P1-10 quality reference. The partner review record remains pending, and no Phase 2 implementation is authorized.
