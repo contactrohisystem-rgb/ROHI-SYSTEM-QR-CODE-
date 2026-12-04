@@ -203,3 +203,99 @@ assumed.
 
 The objective remains a reproducible, verifiable and properly documented frontend
 foundation — not a green-looking report.
+
+## 12. Continuation record — 2026-12-04 (third pass: owners-authorized lockfile/CI completion attempt)
+
+The owners authorized a continuation pass to complete the remaining P1-09 lockfile and CI
+workflow work (scope unchanged: no P1-10, Phase 2 or backend work). This section records
+that pass. All prior sections are preserved unchanged.
+
+### 12.1 Live repository inspection at pass start
+
+- `main` HEAD: `a46f636354cabf4c2677b67be293984dbfc8d4c5` — unchanged since the final
+  correction pass; no owner commits since.
+- `pnpm-lock.yaml`: absent (authenticated REST API: file not found).
+- `.github/workflows/ci.yml`: absent (authenticated REST API: file not found).
+- Branches: `main` and `p1-09-implementation-report` only; no owner-committed outstanding
+  files found.
+- Independently verified unchanged (raw.githubusercontent.com fetch + `git hash-object`):
+  AGENTS.md (`468cf6e69c074ca0c6188b9818f16972e7c89409`), `package.json`
+  (`f46293f0fa8d4b874b5b275787f3b44e65dafdb4`), `.nvmrc` = `26.14.0`
+  (`dfc0d2a8a26f9f2905aa5c1bb146b670b958a40a`), and this report
+  (`e0d4ede80cb89c577c61f4600f6c71b6480f7c02`).
+
+### 12.2 Prepared-file integrity re-verified (fresh environment, this pass)
+
+| File | Size | Git blob SHA (this pass) | Expected SHA | Result |
+| --- | --- | --- | --- | --- |
+| `pnpm-lock.yaml` | 169,978 bytes | `9a622a2533ea5d223497f2e1d95fb7382291c5a8` | `9a622a2533ea5d223497f2e1d95fb7382291c5a8` | match |
+| `ci.yml` | 984 bytes | `7a9283645dfdc12dfee31024bfc2a89bda8e2546` | `7a9283645dfdc12dfee31024bfc2a89bda8e2546` | match |
+| `generate-lockfile.yml` | 1,127 bytes | `8b652711be01261c62f5c2cd7d36185f1f9f31c7` | `8b652711be01261c62f5c2cd7d36185f1f9f31c7` | match |
+
+### 12.3 Workflows write permission test (single attempt, per instruction)
+
+- Attempted: create `.github/workflows/generate-lockfile.yml` on `main` (a hardened
+  SHA-gated variant of the prepared one-shot generator; see 12.5).
+- Result: **403 — "Resource not accessible by integration"** (PUT
+  `https://api.github.com/repos/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/contents/.github/workflows/generate-lockfile.yml`).
+  Authenticated reads of this repository succeed and non-workflow documentation writes
+  have succeeded throughout, isolating the failure to the missing Workflows write
+  permission — **B1 persists**.
+- Per the owners' instruction ("If Workflows write permission is still unavailable, stop
+  the GitHub workflow-file write attempt and report the exact error. Do not repeatedly
+  retry a known permission failure."), **no further workflow-file write attempts were made
+  this pass**.
+
+### 12.4 Consequences (blockers unchanged, gates left open)
+
+- `ci.yml` cannot be committed by the agent (B1).
+- `pnpm-lock.yaml` cannot be committed by the agent: the generator mechanism requires the
+  denied workflow write (B1), and direct transfer exceeds the single-call payload capacity
+  (B2; the direct transfer was not re-attempted — the capacity constraint is established by
+  the historical truncated-fragment incident `ee08712`, reverted in `3350dab`).
+- **No GitHub Actions run exists or is claimed; the green/red/green evidence chain remains
+  unavailable and its gate stays open.**
+- Local baseline evidence for `main@a46f636` stands as recorded in item 6: the tree is
+  unchanged this pass, so those newly-executed local results (fresh clone, pinned Node
+  26.14.0 / pnpm 12.26.0) remain the current local evidence for this exact tree. No local
+  result is presented as a CI result.
+
+### 12.5 Pre-transfer workflow review (recorded for the owners)
+
+The prepared `ci.yml` was reviewed against the required CI content before any reliance on
+it: exact Node 26.14.0 (`.nvmrc`) and pnpm 12.26.0 pins; `pnpm install --frozen-lockfile`;
+lint; format:check; typecheck; component tests; Playwright Chromium install + browser
+smoke tests (production build included via `test:e2e`); `pull_request` and
+`push`→`main` triggers; no secrets; no deploy or publish — all present.
+`actions/checkout@v5` and `actions/setup-node@v5` were verified to exist as published
+release tags; `pnpm/action-setup@v4` is established. One hardening gap: **no explicit
+least-privilege `permissions:` block**. Recommended smallest correction at commit time:
+add `permissions: contents: read` (two lines). If applied, the file's blob SHA will
+change from the prepared `7a9283645dfdc12dfee31024bfc2a89bda8e2546`; the change must then
+be documented exactly this way.
+
+A hardened variant of the one-shot generator was also prepared (paths-filtered trigger so
+it runs only for its own file or `package.json`, plus a pre-commit gate that refuses to
+commit any lockfile whose blob SHA differs from
+`9a622a2533ea5d223497f2e1d95fb7382291c5a8`). It is provided as an owner-optional artifact
+for the grant-permission path; it is unnecessary on the manual-commit path and, like the
+prepared generator, is removed after serving its purpose.
+
+### 12.6 Owner actions (unchanged; either unlocks completion)
+
+1. Grant the connected GitHub integration the Workflows write permission, then instruct
+   the agent to continue the scripted sequence (SHA-gated generator → verified lockfile →
+   `ci.yml` → green / controlled-red / recovery-green evidence), or
+2. Manually commit the two required files to `main` — `.github/workflows/ci.yml`
+   (984 bytes, blob `7a9283645dfdc12dfee31024bfc2a89bda8e2546`) and `pnpm-lock.yaml`
+   (169,978 bytes, blob `9a622a253ea5d223497f2e1d95fb7382291c5a8`) — then notify the
+   agent so the CI evidence chain can be executed and documented.
+   (`generate-lockfile.yml` is optional and not needed on this path.)
+
+### 12.7 Classification
+
+**PARTIALLY COMPLETE (unchanged).** No workflow file exists on `main`, no CI run exists,
+the lockfile is not committed, and joint partner sign-off remains pending. No P1-10,
+Phase 2, backend, payments, POS or deployment work was started in this pass; repository
+visibility and settings were untouched (the repository remains public per the owners'
+decision).
