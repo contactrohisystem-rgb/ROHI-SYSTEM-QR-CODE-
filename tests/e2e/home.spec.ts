@@ -39,7 +39,7 @@ test.describe("Phase 1 frontend foundation", () => {
 
   test("shows a safe service error for the deterministic error fixture", async ({ page }) => {
     await page.goto("/r/rohi-demo-error");
-    await expect(page.getByRole("alert")).toContainText("Não foi possível carregar esta demonstração");
+    await expect(page.locator(".state-panel--error")).toContainText("Não foi possível carregar esta demonstração");
     await expect(page.getByText(/Nenhuma operação foi enviada/i)).toBeVisible();
   });
 
