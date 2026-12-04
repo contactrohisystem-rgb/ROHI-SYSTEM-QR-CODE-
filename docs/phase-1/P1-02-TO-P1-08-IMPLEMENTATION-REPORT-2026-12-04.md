@@ -6,22 +6,23 @@
 | Scope | P1-02 through P1-08 frontend foundation |
 | Working branch | `phase-1-foundation-completion` |
 | Base commit | `c0af075c215713e8b58c37ebdfc2dbaa8b07a052` |
-| Implementation commits | `98a21f085cc9677f931f555cc9d22f102aaf4500`, `9901eff127b86db00458d62e58c064126adead20` |
-| Status | Code committed; automated verification and partner review pending |
+| Pull request | [#3 — Phase 1 frontend foundation](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/pull/3) |
+| Implementation range | `98a21f0` through recovery commit `7b639e3` |
+| Status | Implementation committed; automated CI green; partner review pending |
 
 ## 1. Authorization and scope
 
-This implementation proceeds under the 2026-12-04 Phase 0/Phase 1 gate reconciliation and the project owners' explicit continuation authorization in the current conversation. It is limited to frontend foundation work. No new dependencies or package versions were added or changed.
+This implementation proceeds under the 2026-12-04 Phase 0/Phase 1 gate reconciliation and the project owners' explicit continuation authorization. It is limited to frontend foundation work. Node.js 26.14.0, pnpm 12.26.0 and all exact dependency versions were preserved. No new dependency or package version was added or changed.
 
 ## 2. Implementation matrix
 
-| Work item | Delivered in this pass | Evidence location |
+| Work item | Delivered | Evidence |
 | --- | --- | --- |
-| P1-02 — structure and TypeScript conventions | Typed app contracts, App Router route composition, isolated mock fixture/service, i18n dictionary | `src/types`, `src/mocks`, `src/i18n`, `src/app` |
-| P1-03 — design tokens and visual standards | Central semantic CSS variables for approved ROHI palette, spacing, radii and responsive layout; system font fallback retained pending licensing | `src/app/globals.css` |
-| P1-04 — accessible primitives | Native button, labelled text/select/checkbox fields, card, status badge, inline alert, state panel, page container | `src/components/ui` |
-| P1-05 — responsive shell | Shared header, skip link, main landmark, desktop sidebar and native non-modal inline disclosure at narrow widths; separate customer shell | `src/components/shell` |
-| P1-06 — role layouts | Manager, waiter and kitchen configurations share one staff shell; unavailable destinations are disabled placeholders | `src/components/shell/staff-shell.tsx`, staff route |
+| P1-02 — structure and TypeScript conventions | Typed app contracts, App Router composition, isolated mock fixture/service and i18n dictionary | `src/types`, `src/mocks`, `src/i18n`, `src/app` |
+| P1-03 — design tokens and visual standards | Semantic CSS variables for approved ROHI palette, spacing, radii and responsive layout; system font fallback pending licensing | `src/app/globals.css` |
+| P1-04 — accessible primitives | Native button, labelled text/select/textarea/checkbox fields, card, status badge, inline alert, state panel and page container | `src/components/ui` |
+| P1-05 — responsive shell | Shared header, skip link, main landmark, desktop sidebar and native non-modal mobile/tablet disclosure; separate customer shell | `src/components/shell` |
+| P1-06 — role layouts | Shared staff shell with manager, waiter and kitchen navigation; unavailable destinations are disabled placeholders | `src/components/shell/staff-shell.tsx`, staff route |
 | P1-07 — restaurant routes and fixtures | `/r/[restaurantSlug]` and `/app/[restaurantSlug]/[role]`; one synthetic restaurant/branch; unknown slug not-found; deterministic mock error route | `src/app/r`, `src/app/app`, `src/mocks` |
 | P1-08 — reusable UI states | Loading, empty, error, offline, confirmation and not-found state taxonomy; truthful synthetic/offline copy | `src/components/ui/state-panel.tsx`, customer/staff routes |
 
@@ -33,24 +34,30 @@ This implementation proceeds under the 2026-12-04 Phase 0/Phase 1 gate reconcili
 - Customer preview does not show a live menu, basket or order submission.
 - No status claims that a real order was received, accepted, paid, synchronized or delivered.
 - No backend, database, API, persistence, service worker, real connectivity monitor, payment, POS, delivery dispatch, deployment or paid service was introduced.
-- Manrope and JetBrains Mono are not bundled; the existing font licensing decision remains open.
+- Manrope and JetBrains Mono are not bundled; the font licensing decision remains open.
 
-## 4. Automated tests added or updated
+## 4. Automated verification — actual CI
 
-- Component tests cover the home page, truthful synthetic-data boundary, preview links, button loading/disabled behavior, form label/hint/error associations, native select/checkbox semantics and alert announcements.
-- Playwright tests cover Portuguese default copy, English copy, manager shell, customer shell, unknown restaurant slug and viewport overflow.
-- Existing Playwright projects still cover Chromium at 360×800 and 1366×768.
+Recovery run [47400703689](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/actions/runs/47400703689) passed:
+- Frozen lockfile install
+- ESLint
+- Prettier format check
+- TypeScript type check
+- Component tests: 8/8
+- Playwright Chromium install
+- Production build and browser smoke tests: 36/36
 
-**Verification status:** this report records test coverage added, not test outcomes. Lint, Prettier, TypeScript, component tests, production build and Playwright must be run by the pull-request CI before this work is considered technically verified. No local execution result is claimed here.
+The 36 browser tests cover 9 scenarios across 360×800, 390×844, 768×1024 and 1366×768.
+
+The controlled red probe [47400554587](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/actions/runs/47400554587) intentionally failed one component assertion and correctly stopped the pipeline. The temporary test was removed in recovery commit `7b639e3`; the recovery run above is green. The probe ran on this same PR branch only; `main` was not changed.
 
 ## 5. Outstanding acceptance items
 
-1. Pull-request CI must pass. Any failures must be corrected on this same working branch.
-2. Execute the approved controlled red-light CI probe and recovery on this same pull-request branch if technically safe; do not create additional task branches or touch `main`.
-3. Complete manual responsive, keyboard, focus and assistive-technology review.
-4. Record actual demo evidence and CI run URLs in the quality reference.
-5. Both partners must conduct the demo/review and record their own findings and written Phase 1 completion decisions. The partner review record remains pending until that happens.
+1. Both partners must conduct the demo/review and record findings and written Phase 1 completion decisions.
+2. Complete manual keyboard, zoom/reflow and assistive-technology review; automated axe checks and non-Chromium browsers are not included.
+3. Resolve font licensing before bundling Manrope or JetBrains Mono.
+4. Merge PR #3 only after final review of its diff and green recovery CI. No Phase 2 work is included or authorized by this implementation report.
 
 ## 6. Phase gate
 
-This implementation report does not declare Phase 1 complete. It does not authorize Phase 2. Phase 2 remains blocked until CI and manual acceptance are complete, blocking findings are resolved, and both partners provide written Phase 1 completion approval.
+The frontend foundation implementation and automated CI evidence are delivered. This report does not fabricate partner review or declare final Phase 1 sign-off. Phase 2 remains blocked until both partners review the demo, blocking findings are resolved, and written Phase 1 completion approval is recorded.

@@ -52,7 +52,7 @@ pnpm dev     # Next.js dev server on http://localhost:3000
 | Type check              | `pnpm typecheck`    | `tsc --noEmit` with `strict: true`                                                          |
 | Component tests         | `pnpm test`         | Vitest + React Testing Library in jsdom, once (CI mode)                                     |
 | Component tests (watch) | `pnpm vitest`       | Vitest watch mode for local development                                                     |
-| Browser smoke tests     | `pnpm test:e2e`     | production build (`next build`), `next start`, then Playwright Chromium at two P0 viewports |
+| Browser smoke tests     | `pnpm test:e2e`     | production build (`next build`), `next start`, then Playwright Chromium at four P1-01 viewports |
 | Combined gate           | `pnpm check`        | lint → format:check → typecheck → test, chained with `&&` (first failure stops the chain)   |
 | Production build        | `pnpm build`        | `next build`                                                                                |
 | Production server       | `pnpm start`        | `next start` (after `pnpm build`)                                                           |
@@ -72,12 +72,12 @@ with `pnpm install --frozen-lockfile`, and runs lint, the format check, the type
 component tests, and — after installing Playwright Chromium — the browser smoke suite
 against a production build.
 
-**Evidence (2026-12-04):** the first CI run (run `47339257956`, commit `f56bd25`) completed
-successfully with every check green. One informational runner warning was recorded
-("Node.js 20 is deprecated, actions targeting Node.js 20 being forced to run on
-Node.js 24" — a GitHub-hosted-runner notice about action internals, not a project failure).
-The check inventory, the failure-interpretation guide and the pending red-light probe item
-are in `docs/phase-1/P1-10-QUALITY-REFERENCE-2026-12-04.md`.
+**Evidence (2026-12-04):**
+- Baseline CI: [run 47339257956](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/actions/runs/47339257956) — all checks green on `main`.
+- Phase 1 PR: [run 47400173100](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/actions/runs/47400173100) — all checks green; 36/36 Playwright tests across four viewports.
+- Controlled red probe: [run 47400554587](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/actions/runs/47400554587) — expected component-test failure from a temporary deliberate assertion; probe was removed on the same branch.
+- Recovery: [run 47400703689](https://github.com/contactrohisystem-rgb/ROHI-SYSTEM-QR-CODE-/actions/runs/47400703689) — all checks green; 36/36 Playwright tests.
+The full evidence and limitations are recorded in `docs/phase-1/P1-10-QUALITY-REFERENCE-2026-12-04.md`.
 
 The workflow is **check-only**: no deployment, publishing, secrets, production data or
 paid services, and no `continue-on-error` on any gate.
@@ -88,13 +88,12 @@ paid services, and no `continue-on-error` on any gate.
   user-visible behaviour of the root page with accessible queries (headings, truthful
   status text).
 - **Browser smoke tests** (`tests/e2e/`, Playwright): drive the production build in Chromium
-  at the two P0 viewports from the P1-01 device matrix — low-end mobile 360×800 and desktop
-  1366×768. These are shell smoke checks, not end-to-end business flows.
+  at four P1-01 viewports — 360×800, 390×844, 768×1024 and 1366×768. These are shell smoke
+  checks, not end-to-end business flows.
 
 ## Demo and partner review (P1-10)
 
-- `docs/phase-1/P1-10-DEMO-SCRIPT-2026-12-04.md` — demo walkthrough (Part A demonstrable
-  today; Part B pending the remaining Phase 1 implementation items)
+- `docs/phase-1/P1-10-DEMO-SCRIPT-2026-12-04.md` — demo walkthrough for the completed frontend foundation (business operations remain out of scope)
 - `docs/phase-1/P1-10-REVIEW-CHECKLIST-2026-12-04.md` — partner review checklist
 - `docs/phase-1/P1-10-DEFECT-LOG-2026-12-04.md` — defect log
 - `docs/phase-1/P1-10-PARTNER-REVIEW-RECORD-2026-12-04.md` — partner review record
@@ -107,17 +106,17 @@ paid services, and no `continue-on-error` on any gate.
 - `/app/rohi-demo/manager`, `/waiter`, `/kitchen` — shared staff shell with role-specific navigation placeholders.
 - Restaurant context is resolved through `src/mocks/services/`; the route slug is a demo identifier, never an authorization boundary.
 - Loading/empty/error/offline/confirmation/not-found patterns are reusable presentation components. The home page demonstrates selected states.
-- Tier 1 primitives include buttons, labelled text/select/checkbox fields, cards, status badges and inline alerts.
+- Tier 1 primitives include buttons, labelled text/select/textarea/checkbox fields, cards, status badges, inline alerts and reusable state panels.
 
 ## Known limitations
 
 - All content is synthetic. No backend, database, API, authentication, authorization, persistence, real-time connection, ordering, menu management, payments, POS, delivery dispatch or production tenant isolation exists.
 - Staff navigation entries are deliberately disabled placeholders; the role segment selects presentation only and grants no access rights.
 - The customer route is a shell preview only; it does not display a live menu, basket or submit an order.
-- Playwright automates Chromium at 360×800 and 1366×768 only; the wider P1-01 device/browser matrix still needs manual review.
+- Playwright automates Chromium at 360×800, 390×844, 768×1024 and 1366×768. Other browsers and assistive-technology review remain manual.
 - No axe dependency was added because no accessibility package was approved for installation. Semantic markup and component tests are included, but manual assistive-technology review remains necessary.
 - Manrope / JetBrains Mono web fonts are not bundled pending the font-asset licensing decision (P1-01 section C rule 5); a system font stack is used meanwhile.
-- The intentional CI failure probe and actual partner review remain open until their evidence is recorded.
+- The controlled CI failure/recovery probe is complete; actual partner review and written Phase 1 sign-off remain open.
 
 ## Documentation
 
