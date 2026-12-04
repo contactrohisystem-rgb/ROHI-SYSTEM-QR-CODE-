@@ -8,7 +8,8 @@ database, no authentication, no payments and no POS integration. See `AGENTS.md`
 Phase 1 specifications under `docs/phase-1/` for scope and governance.
 
 This README documents the quality and reproducibility baseline introduced by work item
-P1-09 (`docs/phase-1/P1-09-QUALITY-TOOLING-AND-CI-BASELINE-v0.1.md`).
+P1-09 (`docs/phase-1/P1-09-QUALITY-TOOLING-AND-CI-BASELINE-v0.1.md`) and is maintained by
+work item P1-10 (`docs/phase-1/P1-10-DOCUMENTATION-DEMO-AND-REVIEW-v0.1.md`).
 
 ## Prerequisites
 
@@ -26,26 +27,16 @@ pnpm -v    # 12.26.0
 
 ## Setup (clean checkout)
 
-> **Lockfile status (2026-12-04):** a real, generated `pnpm-lock.yaml` (169,978 bytes)
-> exists and is verified, but is **not yet committed to this repository**: the
-> implementation integration cannot transfer the file in a single API call, and the
-> workflow that would generate it on a CI runner cannot be written without the Workflows
-> write permission. The byte-exact file and the owner steps to commit it are in the P1-09
-> implementation report (`docs/phase-1/P1-09-IMPLEMENTATION-REPORT-2026-12-04.md`,
-> section 6). Until the lockfile is committed, install with:
-
-```
-pnpm install
-```
-
-All direct dependency versions in `package.json` are exact pins (no floating ranges), so
-the direct dependency versions are deterministic; transitive resolution is not frozen
-until the lockfile is committed. Once `pnpm-lock.yaml` is committed, the full dependency
-graph is locked and the frozen install applies:
+`pnpm-lock.yaml` is committed (169,978 bytes; owner commit `f56bd25`, 2026-12-04, together
+with the CI workflow), so the full dependency graph is frozen and reproducible. Install with:
 
 ```
 pnpm install --frozen-lockfile
 ```
+
+The frozen install fails if `package.json` and `pnpm-lock.yaml` disagree. If dependencies
+legitimately change, run `pnpm install` and commit the updated lockfile together with the
+manifest change.
 
 ## Development
 
@@ -74,21 +65,21 @@ Browser smoke tests need the Playwright Chromium browser locally:
 pnpm exec playwright install chromium
 ```
 
-## CI (GitHub Actions) — planned, not yet available
+## CI (GitHub Actions) — active
 
-The P1-09 baseline defines a minimal, check-only CI workflow (`.github/workflows/ci.yml`)
-that would run on pull requests and pushes to `main`, use the exact pinned runtime
-(Node.js 26.14.0 read from `.nvmrc`; pnpm 12.26.0), install with
-`pnpm install --frozen-lockfile` once the lockfile is committed, and run lint, the format
-check, the type check, component tests, and the Playwright Chromium browser smoke suite.
+The workflow is committed at `.github/workflows/ci.yml` (owner commit `f56bd25`,
+2026-12-04) and runs on every pull request and every push to `main`. It installs the exact
+pinned runtime (Node.js 26.14.0 read from `.nvmrc`; pnpm 12.26.0), installs dependencies
+with `pnpm install --frozen-lockfile`, and runs lint, the format check, the type check,
+component tests, and — after installing Playwright Chromium — the browser smoke suite
+against a production build.
 
-**Status (2026-12-04): no workflow file exists in this repository and no CI has run.**
-Committing any `.github/workflows/*` file is blocked: the connected GitHub integration
-lacks the Workflows write permission (workflow-file writes return
-`403 Resource not accessible by integration`). The exact workflow file, its git blob SHA,
-and the owner steps to commit it (or to grant the permission) are in the P1-09
-implementation report (section 6). Until CI exists, all checks are local-only; no CI
-result exists or may be claimed.
+**Evidence (2026-12-04):** the first CI run (run `47339257956`, commit `f56bd25`) completed
+successfully with every check green. One informational runner warning was recorded
+("Node.js 20 is deprecated, actions targeting Node.js 20 being forced to run on
+Node.js 24" — a GitHub-hosted-runner notice about action internals, not a project failure).
+The check inventory, the failure-interpretation guide and the pending red-light probe item
+are in `docs/phase-1/P1-10-QUALITY-REFERENCE-2026-12-04.md`.
 
 The workflow is **check-only**: no deployment, publishing, secrets, production data or
 paid services, and no `continue-on-error` on any gate.
@@ -102,14 +93,22 @@ paid services, and no `continue-on-error` on any gate.
   at the two P0 viewports from the P1-01 device matrix — low-end mobile 360×800 and desktop
   1366×768. These are shell smoke checks, not end-to-end business flows.
 
+## Demo and partner review (P1-10)
+
+- `docs/phase-1/P1-10-DEMO-SCRIPT-2026-12-04.md` — demo walkthrough (Part A demonstrable
+  today; Part B pending the remaining Phase 1 implementation items)
+- `docs/phase-1/P1-10-REVIEW-CHECKLIST-2026-12-04.md` — partner review checklist
+- `docs/phase-1/P1-10-DEFECT-LOG-2026-12-04.md` — defect log
+- `docs/phase-1/P1-10-PARTNER-REVIEW-RECORD-2026-12-04.md` — partner review record
+  (pending; Phase 1 completion requires both partners' written approval)
+
 ## Known limitations
 
-- The generated `pnpm-lock.yaml` and the CI workflow are not yet committed (see the P1-09
-  implementation report, section 6); the Setup and CI sections above describe the pending
-  state and the owner actions required.
 - The application surface is currently a single root page (`src/app/page.tsx`); role
   layouts, customer/staff route families and the mock-service boundary are later Phase 1
   work items (P1-05 to P1-08 implementation).
+- The intentional-failure CI probe (red-light run) has not been executed; see the quality
+  reference for the documented procedure and its pending-owner-decision status.
 - Playwright automates Chromium only; the wider P1-01 device matrix is not automated yet.
 - Automated accessibility checks (axe) and full localisation coverage are scheduled with
   the component and shell work items that introduce real components.
@@ -120,8 +119,9 @@ paid services, and no `continue-on-error` on any gate.
 
 - `AGENTS.md` — repository instructions and phase gates
 - `docs/ai/PROJECT-CONTEXT-PACK.md` — self-contained project context
-- `docs/phase-1/` — Phase 1 specifications and decision records, including
-  `P1-09-QUALITY-TOOLING-AND-CI-BASELINE-v0.1.md` (this baseline's specification),
-  `P1-09-IMPLEMENTATION-REPORT-2026-12-04.md` (implementation report and pending items) and
-  `P1-10-DOCUMENTATION-DEMO-AND-REVIEW-v0.1.md` (next work item)
+- `docs/phase-1/` — Phase 1 specifications and decision records, including the P1-09
+  specification, implementation report and final completion report, and the P1-10
+  specification (`P1-10-DOCUMENTATION-DEMO-AND-REVIEW-v0.1.md`) with its documentation set
+  (2026-12-04): architecture note, design-system reference, quality reference, demo
+  script, review checklist, defect log and partner review record
 - `docs/phase-0/` — Phase 0 closure records and the Phase 0/1 gate reconciliation
