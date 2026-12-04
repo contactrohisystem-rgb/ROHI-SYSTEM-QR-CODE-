@@ -9,10 +9,11 @@ test.describe("Phase 1 frontend foundation", () => {
     expect(await page.evaluate(() => document.documentElement.lang)).toBe("pt");
   });
 
-  test("provides English home copy", async ({ page }) => {
+  test("provides English home copy and document language", async ({ page }) => {
     await page.goto("/?lang=en");
     await expect(page.getByText("Phase 1 — frontend foundation")).toBeVisible();
     await expect(page.getByText(/synthetic data only/i)).toBeVisible();
+    await expect.poll(() => page.evaluate(() => document.documentElement.lang)).toBe("en");
   });
 
   test("opens the manager shell with disabled module placeholders", async ({ page }) => {

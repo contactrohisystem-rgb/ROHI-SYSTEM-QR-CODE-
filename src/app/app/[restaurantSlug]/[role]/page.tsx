@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StaffShell } from "@/components/shell/staff-shell";
+import { LocaleAttribute } from "@/components/shell/locale-attribute";
 import { Card } from "@/components/ui/card";
 import { StatePanel } from "@/components/ui/state-panel";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -25,13 +26,14 @@ export default async function StaffPage({ params, searchParams }: { params: Prom
   try {
     context = await mockRestaurantContextService.getBySlug(restaurantSlug);
   } catch {
-    return <StaffShell role={role} restaurantName="ROHI SYSTEM" branchName={null} locale={locale}><StatePanel kind="error" title={t.errorTitle}>{t.errorText}</StatePanel></StaffShell>;
+    return <StaffShell role={role} restaurantName="ROHI SYSTEM" branchName={null} locale={locale}><LocaleAttribute locale={locale} /><StatePanel kind="error" title={t.errorTitle}>{t.errorText}</StatePanel></StaffShell>;
   }
   if (!context) notFound();
   const details = roleDetails[role];
   const roleLabel = t[role];
   return (
     <StaffShell role={role} restaurantName={context.restaurant.name} branchName={context.branch?.name ?? null} locale={locale}>
+      <LocaleAttribute locale={locale} />
       <div className="workspace-heading">
         <div><p className="eyebrow">{t[details.eyebrow]}</p><h1>{roleLabel}</h1><p className="workspace-intro">{t[details.intro]}</p></div>
         <StatusBadge tone="demo">{t.prototype}</StatusBadge>

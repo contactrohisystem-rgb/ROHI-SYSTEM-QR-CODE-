@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LocaleAttribute } from "@/components/shell/locale-attribute";
 import { PageContainer } from "@/components/ui/page-container";
 import { Card } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -12,6 +13,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const langPath = locale === "pt" ? "?lang=en" : "/";
   return (
     <div className="home-frame">
+      <LocaleAttribute locale={locale} />
       <a className="skip-link" href="#main-content">{t.skip}</a>
       <header className="topbar topbar--home">
         <PageContainer className="topbar__inner">
